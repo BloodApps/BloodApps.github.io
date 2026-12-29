@@ -9,7 +9,7 @@ The website of [BloodApps](https://github.com/BloodApps), an open source organiz
 
 The page is in `site/`: plain HTML, CSS and two scripts. There is no build step. To see it, start a web server in that folder, for example `python3 -m http.server`.
 
-Every push to `main` that changes `site/` publishes the page through GitHub Pages.
+Every push to `main` that changes `site/` publishes the page through GitHub Pages. With `wrangler.jsonc`, Cloudflare can publish the same folder at bloodapps.org.
 
 ### Add an app
 

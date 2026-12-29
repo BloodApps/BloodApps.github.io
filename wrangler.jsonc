@@ -1,0 +1,15 @@
+// Puts the folder site/ online at Cloudflare. Every push to main does that through Workers Builds.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "bloodapps",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  },
+  // Cloudflare creates the DNS records and the certificates for these names by itself.
+  "routes": [
+    { "pattern": "bloodapps.org", "custom_domain": true },
+    { "pattern": "www.bloodapps.org", "custom_domain": true }
+  ]
+}
