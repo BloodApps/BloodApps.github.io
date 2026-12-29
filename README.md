@@ -7,7 +7,7 @@ The website of [BloodApps](https://github.com/BloodApps), an open source organiz
 
 ## Change the page
 
-The page is in `site/`: plain HTML, CSS and four scripts. There is no build step. To see it, start a web server in that folder, for example `python3 -m http.server`.
+The page is in `site/`: plain HTML, CSS and some scripts. There is no build step. To see it, start a web server in that folder, for example `python3 -m http.server`.
 
 Every push to `main` that changes `site/` publishes the page. Cloudflare does that for https://bloodapps.org/, as described in `wrangler.jsonc`, and GitHub Pages for https://bloodapps.github.io/. Do not set a custom domain at GitHub: it would move BloodRunner's page to another address.
 
@@ -22,6 +22,7 @@ Copy the first `<li class="bag">` in `site/index.html` and change the link and t
 | `site/index.html` | All the text |
 | `site/style.css` | The look. The page is a tube of blood after the centrifuge: plasma on top, blood below |
 | `site/buttons.css` | The blood in the buttons. The same file is in the repository of BloodRunner, so change both |
+| `site/buttons.js` | Makes that blood a moving liquid in a glass body, with WebGL2. Shared with BloodRunner too |
 | `site/rack.js` | Moves the bags, the blood in the tubes and the surface of the blood. The page is complete without it |
 | `site/paint.js` | Draws them, with WebGL2 and canvas |
 | `site/liquid.js` | Draws thick, shiny blood with drops and strings, with WebGL2 |

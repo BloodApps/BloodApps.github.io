@@ -58,7 +58,7 @@ h1 span { display: block; }
 .btn { padding: 0.7rem 1.3rem; border: 2px solid var(--vein); border-radius: 0.5rem; background: var(--vein); color: #fff; font-size: 1.0625rem; font-weight: 650; text-decoration: none; }
 .plasma .btn:focus-visible, .example pre:focus-visible { outline-color: var(--vein); }
 /* The blood in the buttons is in buttons.css. */
-.btn { --level: 2.75em; }
+.btn { --level: 2.3em; }
 .btn.ghost { --level: 0.5em; background: none; }
 .btn.ghost:not(:hover, :active, :focus-visible) { color: var(--vein); }
 
