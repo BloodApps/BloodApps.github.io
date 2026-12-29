@@ -21,6 +21,7 @@ Copy the first `<li class="bag">` in `site/index.html` and change the link and t
 |---|---|
 | `site/index.html` | All the text |
 | `site/style.css` | The look. The page is a tube of blood after the centrifuge: plasma on top, blood below |
+| `site/buttons.css` | The blood in the buttons. The same file is in the repository of BloodRunner, so change both |
 | `site/rack.js` | Moves the bags, the blood in the tubes and the surface of the blood. The page is complete without it |
 | `site/paint.js` | Draws them, with WebGL2 and canvas |
 | `site/liquid.js` | Draws thick, shiny blood with drops and strings, with WebGL2 |
