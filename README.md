@@ -7,7 +7,7 @@ The website of [BloodApps](https://github.com/BloodApps), an open source organiz
 
 ## Change the page
 
-The page is in `site/`: plain HTML, CSS and two scripts. There is no build step. To see it, start a web server in that folder, for example `python3 -m http.server`.
+The page is in `site/`: plain HTML, CSS and three scripts. There is no build step. To see it, start a web server in that folder, for example `python3 -m http.server`.
 
 Every push to `main` that changes `site/` publishes the page through GitHub Pages. With `wrangler.jsonc`, Cloudflare can publish the same folder at bloodapps.org.
 
@@ -23,6 +23,7 @@ Copy the first `<li class="bag">` in `site/index.html` and change the link and t
 | `site/style.css` | The look. The page is a tube of blood after the centrifuge: plasma on top, red cells below |
 | `site/rack.js` | Moves the bags, the blood in the tubes and the red cells. The page is complete without it |
 | `site/paint.js` | Draws them, with WebGL2 and canvas |
+| `site/fill.js` | Fills the window with blood on the way to BloodRunner, whose page lets it drain |
 | `site/img/bags.webp`, `cells.webp`, `hook.webp`, `tip.webp` | Pictures of the 3D models in [`models/`](models/README.md) |
 
 The page loads nothing from other hosts and does not track anyone. Please keep it that way.

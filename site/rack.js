@@ -354,6 +354,7 @@ function setPaused(value) {
 button.addEventListener('click', () => {
   slow = 0;
   setPaused(!paused);
+  document.documentElement.toggleAttribute('data-calm', paused); // Someone wants less motion, see fill.js.
 });
 
 let limit = 2;
