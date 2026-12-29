@@ -19,11 +19,12 @@
 <meta property="og:image" content="https://bloodapps.org/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A full blood bag labelled BloodRunner hangs next to two empty ones and the words: We build apps in the open.">
+<meta property="og:image:alt" content="A full blood bag labelled BloodRunner hangs on a steel rail next to two empty ones and the words: We build apps in the open.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<button class="pause" type="button" aria-label="Pause animation" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="bars" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
 
 <header class="bar wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M32 4C38 17 52 25 52 40A20 20 0 0 1 12 40C12 25 26 17 32 4Z" fill="#d0112b"/></svg>BloodApps</a>
@@ -47,11 +48,11 @@
 
       <!--
         The rack. Each app is one bag. To add an app, copy the first <li> and change the text.
-        data-fill is how full the bag is, from 0 (empty) to 1.
+        --fill is how full the bag is, from 0 (empty) to 1.
         With four or more bags, visitors can push the rack sideways.
       -->
       <ul class="rack" aria-label="Our apps">
-        <li class="bag" data-fill="0.86">
+        <li class="bag" style="--fill: 0.86">
           <a class="label" href="https://bloodapps.github.io/BloodRunner/">
             <svg class="code" viewBox="0 0 156 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v1h-2zM3 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM17 0h2v1h-2zM22 0h1v1h-1zM26 0h2v1h-2zM29 0h3v1h-3zM33 0h1v1h-1zM37 0h3v1h-3zM41 0h2v1h-2zM44 0h1v1h-1zM48 0h3v1h-3zM52 0h2v1h-2zM55 0h1v1h-1zM57 0h2v1h-2zM62 0h1v1h-1zM66 0h2v1h-2zM71 0h1v1h-1zM73 0h3v1h-3zM77 0h2v1h-2zM80 0h3v1h-3zM84 0h3v1h-3zM88 0h1v1h-1zM90 0h3v1h-3zM96 0h2v1h-2zM99 0h1v1h-1zM101 0h3v1h-3zM107 0h2v1h-2zM110 0h1v1h-1zM114 0h2v1h-2zM117 0h1v1h-1zM121 0h2v1h-2zM126 0h1v1h-1zM128 0h3v1h-3zM132 0h2v1h-2zM136 0h3v1h-3zM141 0h1v1h-1zM143 0h2v1h-2zM148 0h3v1h-3zM152 0h1v1h-1zM154 0h2v1h-2z"/></svg>
             <strong>BloodRunner</strong>
@@ -59,13 +60,13 @@
             <span class="foot"><span>Windows, Linux, macOS</span> <span>In development</span></span>
           </a>
         </li>
-        <li class="bag small" data-fill="0">
+        <li class="bag small" style="--fill: 0">
           <a class="label" href="#idea">
             <strong>Empty</strong>
             <span>Suggest the next app</span>
           </a>
         </li>
-        <li class="bag small low" data-fill="0" aria-hidden="true"></li>
+        <li class="bag small low" style="--fill: 0" aria-hidden="true"></li>
       </ul>
     </section>
 
@@ -82,6 +83,30 @@
         <p class="actions"><a class="btn" href="https://bloodapps.github.io/BloodRunner/">Visit the BloodRunner website</a> <a class="btn ghost" href="https://github.com/BloodApps/BloodRunner">Read the code</a></p>
       </div>
       <img src="img/bloodrunner.webp" width="1920" height="1200" loading="lazy" alt="The chat window of BloodRunner">
+    </section>
+
+    <section class="app blood wrap" id="blood">
+      <div class="app-text">
+        <h2>We build in Blood</h2>
+        <p>Blood is an open source programming language. It compiles to native code and to WebAssembly, and it checks memory safety without a garbage collector. BloodApps develops its apps only in Blood.</p>
+        <p>BloodRunner still has to get there. Today it runs on TypeScript and Rust, and <a href="https://github.com/BloodApps/BloodRunner/issues/21">the rewrite in Blood</a> is planned.</p>
+        <p>Blood is young, too. Its makers call it early pre-alpha and expect to change a lot.</p>
+        <p class="actions"><a class="btn" href="https://blood-lang.org/">Visit blood-lang.org</a> <a class="btn ghost" href="https://github.com/anomalyco/blood">Blood on GitHub</a></p>
+      </div>
+      <figure class="example">
+        <pre tabindex="0" role="group" aria-label="Example in Blood"><code><i>fn</i> page_size() -&gt; u64 <i>needs</i> { std.sys.Fs } {
+    <i>let</i> text = std.sys.Fs.read_text(<q>"page_size.txt"</q>) ?? <q>""</q>
+    std.num.parse_u64(text.trim()) ?? 25
+}
+
+<i>test</i> <q>"read the page size from a file"</q> {
+    <i>provide</i> { std.sys.MemFs } {
+        std.sys.write_text(<q>"page_size.txt"</q>, <q>"50\n"</q>)?
+        <i>assert</i> page_size() == 50
+    }
+}</code></pre>
+        <figcaption>A function and its test, which gives it a file system in memory. From the <a href="https://github.com/anomalyco/blood#examples">examples of Blood</a>.</figcaption>
+      </figure>
     </section>
   </div>
 
@@ -107,18 +132,20 @@
           <ul>
             <li><a href="https://github.com/BloodApps/BloodRunner/labels/status%3A%20ready">Ready issues</a> are agreed on, and anyone may take one.</li>
             <li><a href="https://github.com/BloodApps/BloodRunner/labels/good%20first%20issue">Good first issues</a> are small and well described.</li>
-            <li>Today the app is written in TypeScript and the engine in Rust. <a href="https://github.com/BloodApps/BloodRunner/issues/21">A rewrite in the language Blood</a> is planned.</li>
+            <li>For now that means TypeScript for the app and Rust for the engine. All apps are to be <a href="#blood">written in Blood</a>, and the <a href="https://github.com/anomalyco/blood/blob/dev/docs/guide/README.md">guide to Blood</a> explains the language.</li>
           </ul>
         </div>
       </div>
 
       <h3 class="how">How your change gets in</h3>
-      <ol class="steps">
-        <li><b>Pick an issue</b> or open one. Wait with larger changes until it is marked as ready.</li>
-        <li><b>Say that you are on it</b> in a comment, so nobody does the work twice.</li>
-        <li><b>Open a pull request</b> from your fork. A draft is fine if you are stuck.</li>
-        <li><b>The maintainer merges it</b> when the tests pass and all comments are resolved.</li>
-      </ol>
+      <div class="line">
+        <ol class="steps">
+          <li class="bag step" style="--fill: .3"><div class="label"><b>Pick an issue</b> or open one. Wait with larger changes until it is marked as ready.</div></li>
+          <li class="bag step" style="--fill: .52"><div class="label"><b>Say that you are on it</b> in a comment, so nobody does the work twice.</div></li>
+          <li class="bag step" style="--fill: .74"><div class="label"><b>Open a pull request</b> from your fork. A draft is fine if you are stuck.</div></li>
+          <li class="bag step" style="--fill: .9"><div class="label"><b>The maintainer merges it</b> when the tests pass and all comments are resolved.</div></li>
+        </ol>
+      </div>
       <p><a href="https://github.com/BloodApps/BloodRunner/blob/main/CONTRIBUTING.md">Read the full guide for contributors</a></p>
     </section>
 
@@ -132,7 +159,7 @@
       <div id="idea">
         <h2>Suggest the next app</h2>
         <p>There are empty bags left. Describe the problem your app solves, who has that problem, and whether you would help to build it.</p>
-        <p>You can also bring an app that you have already started. It has to be open source.</p>
+        <p>You can also bring an app that you have already started. It has to be open source, and written in Blood or on its way there.</p>
         <p class="actions"><a class="btn" href="https://github.com/BloodApps/BloodApps.github.io/issues/new?template=app-idea.yml">Suggest an app</a></p>
       </div>
     </section>
