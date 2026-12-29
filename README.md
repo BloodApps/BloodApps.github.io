@@ -1,13 +1,13 @@
 # bloodapps.org
 
-The website of [BloodApps](https://github.com/BloodApps), an open source organization. BloodRunner is its first app.
+The website of [BloodApps](https://github.com/BloodApps), an open source organization. BloodRunner is its first app. All apps are written in the programming language [Blood](https://blood-lang.org/) ([source](https://github.com/anomalyco/blood)). BloodRunner still runs on TypeScript and Rust, and its rewrite is planned.
 
 - [Ask to join](https://github.com/BloodApps/BloodApps.github.io/issues/new?template=join.yml)
 - [Suggest an app](https://github.com/BloodApps/BloodApps.github.io/issues/new?template=app-idea.yml)
 
 ## Change the page
 
-The page is in `site/`: plain HTML, CSS and one script. There is no build step. To see it, start a web server in that folder, for example `python3 -m http.server`.
+The page is in `site/`: plain HTML, CSS and two scripts. There is no build step. To see it, start a web server in that folder, for example `python3 -m http.server`.
 
 Every push to `main` that changes `site/` publishes the page through GitHub Pages.
 
@@ -21,7 +21,9 @@ Copy the first `<li class="bag">` in `site/index.html` and change the link and t
 |---|---|
 | `site/index.html` | All the text |
 | `site/style.css` | The look. The page is a tube of blood after the centrifuge: plasma on top, red cells below |
-| `site/rack.js` | Draws and moves the bags, the tube and the surface of the red cells. The page is complete without it |
+| `site/rack.js` | Moves the bags, the blood in the tubes and the red cells. The page is complete without it |
+| `site/paint.js` | Draws them, with WebGL2 and canvas |
+| `site/img/bags.webp`, `cells.webp`, `hook.webp`, `tip.webp` | Pictures of the 3D models in [`models/`](models/README.md) |
 
 The page loads nothing from other hosts and does not track anyone. Please keep it that way.
 
