@@ -24,7 +24,7 @@ Copy the first `<li class="bag">` in `site/index.html` and change the link and t
 | `site/rack.js` | Moves the bags, the blood in the tubes and the surface of the blood. The page is complete without it |
 | `site/paint.js` | Draws them, with WebGL2 and canvas |
 | `site/liquid.js` | Draws thick, shiny blood with drops and strings, with WebGL2 |
-| `site/fill.js` | Fills the window with blood on the way to BloodRunner, whose page lets it drain |
+| `site/blood.js` | The blood between this page and the one of BloodRunner. The same file is in the other repository, so change both |
 | `logo/draw.py` | Draws the logo, a drop made of four app tiles, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
 | `site/_headers` | Keeps Cloudflare from adding its analytics script to the page |
 | `site/img/bags.webp`, `hook.webp`, `tip.webp` | Pictures of the 3D models in [`models/`](models/README.md) |

@@ -21,6 +21,17 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A full blood bag labelled BloodRunner hangs on a steel rail next to two empty ones and the words: We build apps in the open.">
 <meta name="twitter:card" content="summary_large_image">
+<style>.blood-in::after { content: ""; position: fixed; inset: 0; z-index: 99; background: #a80a20; animation: drained .3s 4s forwards; } .blood-in.fades::after { animation-delay: 0s; } @keyframes drained { to { opacity: 0; visibility: hidden; } }</style>
+<script>
+  // Who arrives from another page of BloodApps, also with back or forward, starts in blood. blood.js lets it drain.
+  {
+    const { blood, away } = history.state ?? {}, arrived = location.hash === '#blood-in';
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (arrived) history.replaceState({ blood: true }, '', location.pathname + location.search);
+    else if (away) history.replaceState({ blood }, '');
+    if ((arrived || (back && blood && !away)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('blood-in');
+  }
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +64,7 @@
       -->
       <ul class="rack" aria-label="Our apps">
         <li class="bag" style="--fill: 0.86">
-          <a class="label" href="https://bloodapps.github.io/BloodRunner/">
+          <a class="label" href="https://bloodrunner.bloodapps.org/">
             <svg class="code" viewBox="0 0 156 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v1h-2zM3 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM17 0h2v1h-2zM22 0h1v1h-1zM26 0h2v1h-2zM29 0h3v1h-3zM33 0h1v1h-1zM37 0h3v1h-3zM41 0h2v1h-2zM44 0h1v1h-1zM48 0h3v1h-3zM52 0h2v1h-2zM55 0h1v1h-1zM57 0h2v1h-2zM62 0h1v1h-1zM66 0h2v1h-2zM71 0h1v1h-1zM73 0h3v1h-3zM77 0h2v1h-2zM80 0h3v1h-3zM84 0h3v1h-3zM88 0h1v1h-1zM90 0h3v1h-3zM96 0h2v1h-2zM99 0h1v1h-1zM101 0h3v1h-3zM107 0h2v1h-2zM110 0h1v1h-1zM114 0h2v1h-2zM117 0h1v1h-1zM121 0h2v1h-2zM126 0h1v1h-1zM128 0h3v1h-3zM132 0h2v1h-2zM136 0h3v1h-3zM141 0h1v1h-1zM143 0h2v1h-2zM148 0h3v1h-3zM152 0h1v1h-1zM154 0h2v1h-2z"/></svg>
             <strong>BloodRunner</strong>
             <span>Runs large AI models on your own PC</span>
@@ -80,7 +91,7 @@
           <dt>License</dt><dd>MIT</dd>
           <dt>Origin</dt><dd>It grew out of <a href="https://github.com/LocalMaxxer/LocalMaxxer">LocalMaxxer</a> and is now an independent project.</dd>
         </dl>
-        <p class="actions"><a class="btn" href="https://bloodapps.github.io/BloodRunner/">Visit the BloodRunner website</a> <a class="btn ghost" href="https://github.com/BloodApps/BloodRunner">Read the code</a></p>
+        <p class="actions"><a class="btn" href="https://bloodrunner.bloodapps.org/">Visit the BloodRunner website</a> <a class="btn ghost" href="https://github.com/BloodApps/BloodRunner">Read the code</a></p>
       </div>
       <img src="img/bloodrunner.webp" width="1920" height="1200" loading="lazy" alt="The chat window of BloodRunner">
     </section>
@@ -179,10 +190,10 @@
 <footer>
   <div class="wrap">
     <p>BloodApps is a small open source organization, run in spare time. An answer can take a while.</p>
-    <p class="links"><a href="https://github.com/BloodApps">BloodApps on GitHub</a> <a href="https://bloodapps.github.io/BloodRunner/">BloodRunner</a> <a href="https://github.com/BloodApps/BloodRunner/discussions">Discussions</a> <a href="https://github.com/BloodApps/BloodApps.github.io">Source of this page</a></p>
+    <p class="links"><a href="https://github.com/BloodApps">BloodApps on GitHub</a> <a href="https://bloodrunner.bloodapps.org/">BloodRunner</a> <a href="https://github.com/BloodApps/BloodRunner/discussions">Discussions</a> <a href="https://github.com/BloodApps/BloodApps.github.io">Source of this page</a></p>
   </div>
 </footer>
 <script type="module" src="rack.js"></script>
-<script type="module" src="fill.js"></script>
+<script type="module" src="blood.js"></script>
 </body>
 </html>

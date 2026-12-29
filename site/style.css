@@ -27,8 +27,6 @@ h1, h2 { font-family: var(--display); font-weight: 800; }
 p { max-width: 62ch; margin: 0 0 1rem; text-wrap: pretty; }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; padding: 0.6rem 1rem; background: var(--vein); color: #fff; }
 .skip:focus { top: 1rem; }
-/* The blood that fills the window on the way to BloodRunner, see fill.js */
-.flood { position: fixed; z-index: 9; inset: 0; width: 100%; height: 100%; }
 .pause { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--vein); color: #fff; cursor: pointer; }
 .pause[hidden] { display: none; }
 .pause:hover { background: #000; }
