@@ -1,8 +1,9 @@
-// Moves the blood bags, the blood in the tubes and the red cells. paint.js draws them.
+// Moves the blood bags, the blood in the tubes and the surface of the blood below. paint.js and liquid.js draw them.
 // A bag is a pendulum, and the blood in it follows with a delay. Blood flows all the time, until someone pauses it.
 // The page is complete without this file: style.css then draws simple bags.
 
-import { PORTS, dice, drawBag, drawCell, drawTube, follow, open } from './paint.js';
+import { liquid } from './liquid.js';
+import { PORTS, drawBag, drawTube, follow, open } from './paint.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -31,7 +32,6 @@ const bags = [...document.querySelectorAll('.bag')].map((element, i) => {
     fill,
     open: step >= 0 ? [1, 1] : i === 0 ? [1, 0] : [0, 0], // Which of the two ports have a tube
     wall: step < 0 ? (fill ? [0.68, 0.2, 0.04] : [0.5, 0.3, 0.08]) : [0.2, 0.0, 0.03],
-    seed: i * 1.7,
     angle: still.matches ? 0 : [0.13, 0.1, 0.16][i % 3] * (step < 0 ? 1 : 0.4), speed: 0, // The bag
     tilt: 0, tiltSpeed: 0, // The surface of the blood
     turn: 0, turnSpeed: 0, // Around the hook
@@ -56,7 +56,7 @@ function moveBag(bag, dt) {
 
 function showBag(bag) {
   bag.element.style.transform = `perspective(60rem) rotate(${bag.angle}rad) rotateY(${bag.turn}rad)`;
-  if (bag.canvas) drawBag(bag.canvas, bag, time, flowed);
+  if (bag.canvas) drawBag(bag.canvas, bag, time);
 }
 
 /** Where the end of a port is, from the upper left corner of the bag's own box. The bag turns around the rail. */
@@ -70,10 +70,10 @@ function port(bag, side) {
   return { x: bag.width / 2 + x * cos - y * sin, y: pivot + x * sin + y * cos, down: [-sin, cos] };
 }
 
-/* ---------- The tube from the first bag to the red cells ---------- */
+/* ---------- The tube from the first bag to the blood below ---------- */
 
 const plasma = document.querySelector('.plasma');
-const cells = document.querySelector('.cells');
+const below = document.querySelector('.deep');
 const tube = canvasIn(plasma, 'tube');
 let lane;
 let stale = false; // The window has moved, and only what is in it has been drawn.
@@ -173,16 +173,20 @@ function showLoops() {
   parts.forEach((path, i) => drawTube(page, follow(path), thick, flowed * 46 + i * 31, -Infinity, Infinity, '#5c091650'));
 }
 
-/* ---------- The red cells below the plasma ---------- */
+/* ---------- The blood below the plasma ---------- */
 
 const POINTS = 40;
 const surface = document.querySelector('.surface');
 const [coat, red] = surface.children;
 const high = new Float32Array(POINTS + 1);
 const fast = new Float32Array(POINTS + 1);
-const crowd = canvasIn(cells, 'crowd');
-const ABOVE = 60; // How far the canvas reaches over the surface
-let swimmers = [];
+const pool = canvasIn(below, 'pool');
+const ABOVE = 130; // How far the canvas reaches over the surface, for the drops
+const DROPS = 48;
+const level = new Float32Array(POINTS + 1);
+const balls = new Float32Array(DROPS * 6);
+let drops = [];
+let painter = liquid(pool);
 
 function moveSurface(dt) {
   let energy = 0;
@@ -211,82 +215,64 @@ function showSurface() {
   red.setAttribute('d', outline(27, 0.85));
 }
 
-function measureCrowd() {
-  const width = cells.clientWidth;
-  const deep = clamp(width * 0.17, 150, 250);
-  setSize(crowd, 0, -ABOVE, width, deep + ABOVE + 30, Math.min(sharp, 1.5));
-  if (crowd.deep === deep && crowd.wide === width) return;
-  Object.assign(crowd, { deep, wide: width });
-  const next = dice(3);
-  const size = clamp(width / 62, 13, 21);
-  // Dense at the surface, single cells further down. The ones in front are larger and drawn last.
-  const count = Math.round((width * deep) / (size * size * 1.05));
-  swimmers = Array.from({ length: count }, () => {
-    const near = next();
-    return {
-      x: next() * (width + 120) - 60,
-      y: next() ** 1.9 * deep,
-      near,
-      size: size * (0.62 + near * 0.62),
-      turn: next(),
-      spin: (next() - 0.5) * 0.09,
-      lean: (next() - 0.5) * 1.6,
-      phase: next() * 6.28,
-      vx: 0, vy: 0, dx: 0, dy: 0,
-    };
-  }).sort((a, b) => a.near - b.near);
-  crowd.middle = swimmers[count >> 1];
+function measurePool() {
+  const width = below.clientWidth;
+  const deep = clamp(width * 0.22, 170, 330);
+  Object.assign(pool, { deep, wide: width });
+  pool.style.top = `${-ABOVE}px`;
+  pool.style.width = `${width}px`;
+  pool.style.height = `${deep + ABOVE}px`;
 }
 
-function moveCrowd(dt) {
-  let moving = false;
-  for (const s of swimmers) {
-    if (!s.vx && !s.vy && !s.dx && !s.dy) continue;
-    s.vx -= (s.dx * 5 + s.vx * 2.6) * dt;
-    s.vy -= (s.dy * 5 + s.vy * 2.6) * dt;
-    s.dx += s.vx * dt;
-    s.dy += s.vy * dt;
-    s.turn += s.vx * dt * 0.004;
-    if (Math.abs(s.vx) + Math.abs(s.vy) + Math.abs(s.dx) + Math.abs(s.dy) < 0.4) s.vx = s.vy = s.dx = s.dy = 0;
-    else moving = true;
-  }
-  return moving;
+function throwDrop(x, power) {
+  if (drops.length >= DROPS) drops.shift();
+  drops.push({ x, y: ABOVE, vx: (Math.random() - 0.5) * 130, vy: -(120 + power * (0.5 + Math.random())), r: 3.5 + Math.random() ** 2 * 9 });
 }
 
-function showCrowd() {
-  const page = crowd.getContext('2d');
-  page.setTransform(1, 0, 0, 1, 0, 0);
-  page.clearRect(0, 0, crowd.width, crowd.height);
-  page.scale(crowd.scale, crowd.scale);
-  // The red of the page (--blood) lies over what is further away.
-  const veil = (color) => {
-    page.globalCompositeOperation = 'source-atop';
-    page.fillStyle = color;
-    page.fillRect(0, 0, crowd.wide, crowd.deep + ABOVE + 30);
-    page.globalCompositeOperation = 'source-over';
-  };
-  const span = crowd.wide + 120;
-  for (const s of swimmers) {
-    const x = ((((s.x + 60 + flowed * (5 + s.near * 9)) % span) + span) % span) - 60 + s.dx;
-    const where = clamp((x / crowd.wide) * POINTS, 0, POINTS - 0.001);
-    const i = Math.floor(where);
-    const lift = high[i] + (high[i + 1] - high[i]) * (where - i);
-    const depth = s.y / crowd.deep;
-    const y = ABOVE - 8 + s.y + lift * (1 - depth) + Math.sin(flowed * 0.7 + s.phase) * 3 + s.dy;
-    drawCell(page, x, y, s.size, s.turn + flowed * s.spin, s.lean);
-    if (s === crowd.middle) veil('#d0112b59');
-  }
-  const fade = page.createLinearGradient(0, ABOVE + crowd.deep * 0.12, 0, ABOVE + crowd.deep);
-  fade.addColorStop(0, '#d0112b00');
-  fade.addColorStop(0.55, '#d0112b99');
-  fade.addColorStop(1, '#d0112b');
-  veil(fade);
+function moveDrops(dt) {
+  drops = drops.filter((d) => {
+    d.vy += 1100 * dt;
+    d.x += d.vx * dt;
+    d.y += d.vy * dt;
+    if (d.y < ABOVE + 14 || d.vy < 0) return true;
+    fast[clamp(Math.round((d.x / pool.wide) * POINTS), 0, POINTS)] += d.r * 6;
+    return false;
+  });
+  return drops.length > 0;
 }
+
+function showPool() {
+  if (!painter) return;
+  for (let i = 0; i <= POINTS; i++) {
+    const x = (i / POINTS) * pool.wide;
+    level[i] = ABOVE - 21 + high[i] * 0.9 + 5 * Math.sin(x * 0.009 + flowed * 1.1) + 2.4 * Math.sin(x * 0.021 - flowed * 1.7);
+  }
+  drops.forEach((d, i) => {
+    const long = Math.hypot(d.vx, d.vy) || 1;
+    balls.set([d.x, d.y, d.r, 1 + Math.min(0.5, long / 1500), d.vx / long, d.vy / long], i * 6);
+  });
+  // Down to the red of the page (--blood)
+  painter.draw({
+    width: pool.wide, height: pool.deep + ABOVE, scale: Math.min(sharp, 1.5), line: level, balls, count: drops.length, time: flowed * 0.35,
+    unit: clamp(pool.wide / 7, 90, 170), soft: 20, top: ABOVE - 21, plain: [0.8157, 0.0667, 0.1686], calm: [pool.deep * 0.25, pool.deep * 0.97, 0],
+  });
+}
+
+pool.addEventListener('webglcontextlost', (event) => {
+  event.preventDefault();
+  painter = null;
+  pool.style.visibility = 'hidden'; // The plain surface is below it.
+});
+pool.addEventListener('webglcontextrestored', () => {
+  painter = liquid(pool);
+  pool.style.visibility = '';
+  showPool();
+});
 
 /* ---------- Movement ---------- */
 
 const button = document.querySelector('.pause');
-const views = new Map([[rack, true], [plasma, true], [cells.querySelector('.surface'), false], [crowd, false], [line, false]]);
+const views = new Map([[rack, true], [plasma, true], [below.querySelector('.surface'), false], [pool, false], [line, false]]);
 const inView = (element) => views.get(element);
 let ready = false; // The pictures are loaded.
 let paused = false;
@@ -294,7 +280,6 @@ let running = 0;
 let last = 0;
 let time = 0;
 let flowed = 4; // How long the blood has been flowing, in seconds of an even flow
-let count = 0;
 let slow = 0; // Seconds of slow pictures
 
 function frame(now) {
@@ -302,7 +287,6 @@ function frame(now) {
   const passed = Math.min(0.05, real);
   last = now;
   time += passed;
-  count++;
   const flows = ready && !paused;
   // The blood comes in gentle beats.
   if (flows) flowed += passed * (0.72 + 0.75 * Math.exp(-(((time % 1.25) - 0.25) ** 2) / 0.03));
@@ -313,18 +297,14 @@ function frame(now) {
     for (const bag of bags) if (bag.moving && inView(bag.home)) moveBag(bag, passed / parts);
     waves = moveSurface(passed / parts);
   }
-  const pushed = moveCrowd(passed);
+  const splashes = moveDrops(passed);
   const swings = (home) => inView(home) && bags.some((bag) => bag.home === home && bag.moving);
   const top = swings(rack), low = swings(line);
-  bags.forEach((bag, i) => {
-    if (!inView(bag.home)) return;
-    // The cells in a bag that hangs still drift so slowly that every third picture is enough.
-    if (bag.moving || (flows && bag.fill && (count + i) % 3 === 0)) showBag(bag);
-  });
+  for (const bag of bags) if (bag.moving && inView(bag.home)) showBag(bag);
   if (stale || top || (flows && inView(plasma))) showTube();
   if (low || (flows && inView(line))) showLoops();
   if (waves) showSurface();
-  if (inView(crowd) && (waves || pushed || flows)) showCrowd();
+  if (inView(pool) && (waves || splashes || flows)) showPool();
 
   // Too much for this computer: first fewer pixels, then a still picture.
   slow = Math.max(0, slow + (real > 0.045 ? Math.min(real, 1) : -2 * real));
@@ -335,7 +315,7 @@ function frame(now) {
       rest();
     } else if (flows) setPaused(true);
   }
-  const alive = top || low || waves || pushed || (flows && [plasma, crowd, line].some(inView));
+  const alive = top || low || waves || splashes || (flows && [plasma, pool, line].some(inView));
   running = alive && !document.hidden ? requestAnimationFrame(frame) : 0;
 }
 
@@ -372,12 +352,12 @@ function rest() {
   }
   measureTube();
   measureLoops();
-  measureCrowd();
+  measurePool();
   bags.forEach(showBag);
   showTube();
   showLoops();
   showSurface();
-  showCrowd();
+  showPool();
 }
 
 // Called again when the browser takes the graphics away, for example after a driver problem. Then style.css draws the bags.
@@ -425,11 +405,11 @@ still.addEventListener('change', () => {
   for (const bag of bags) bag.angle = bag.speed = bag.tilt = bag.tiltSpeed = bag.turn = bag.turnSpeed = bag.wave = 0;
   high.fill(0);
   fast.fill(0);
-  for (const s of swimmers) s.vx = s.vy = s.dx = s.dy = 0;
+  drops = [];
   rest();
 });
 
-// The pointer pushes the bags and the red cells.
+// The pointer pushes the bags and throws up drops of blood.
 addEventListener('pointermove', (event) => {
   if (still.matches) return;
   const push = clamp(event.movementX || 0, -30, 30);
@@ -444,18 +424,12 @@ addEventListener('pointermove', (event) => {
     bag.moving = true;
     wake();
   }
-  if (!inView(crowd)) return;
-  const area = crowd.getBoundingClientRect();
-  const y = event.clientY - area.top - ABOVE;
-  if (y < -70 || y > crowd.deep) return;
-  if (Math.abs(y) < 70) fast[clamp(Math.round((event.clientX / innerWidth) * POINTS), 0, POINTS)] += clamp(lift * 4 + Math.abs(push) * 2, -60, 60);
-  const span = crowd.wide + 120;
-  for (const s of swimmers) {
-    const x = ((((s.x + 60 + flowed * (5 + s.near * 9)) % span) + span) % span) - 60 + s.dx;
-    const force = Math.max(0, 1 - Math.hypot(x - event.clientX, s.y + s.dy - y) / 110);
-    s.vx += push * 5 * force;
-    s.vy += lift * 5 * force;
-  }
+  if (!inView(pool)) return;
+  const y = event.clientY - pool.getBoundingClientRect().top - ABOVE;
+  if (Math.abs(y) > 70) return;
+  const force = Math.abs(push) + Math.abs(lift);
+  fast[clamp(Math.round((event.clientX / innerWidth) * POINTS), 0, POINTS)] += clamp(lift * 4 + Math.abs(push) * 2, -60, 60);
+  if (force > 7 && Math.random() < 0.5) throwDrop(event.clientX + (Math.random() - 0.5) * 30, force * 7);
   wake();
 }, { passive: true });
 
@@ -466,7 +440,7 @@ addEventListener('scroll', () => {
   stale = true;
   if (!running) showTube();
   if (still.matches) return;
-  const top = cells.getBoundingClientRect().top;
+  const top = below.getBoundingClientRect().top;
   if (top > 0 && top < innerHeight) {
     for (let i = 0; i <= POINTS; i++) fast[i] += by * 0.35 * Math.sin(i * 0.32 + scrollY * 0.004);
     wake();
