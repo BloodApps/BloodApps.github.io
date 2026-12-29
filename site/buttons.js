@@ -162,7 +162,9 @@ class Tank {
     this.style = getComputedStyle(button);
     this.wide = button.clientWidth + 2; // One pixel lies on the border, so that no gap shows.
     this.tall = button.clientHeight + 2;
-    this.round = Math.max(0, parseFloat(this.style.borderTopLeftRadius) - parseFloat(this.style.borderTopWidth) + 1);
+    const corner = this.style.borderTopLeftRadius;
+    const round = parseFloat(corner) * (corner.includes('%') ? button.offsetWidth / 100 : 1);
+    this.round = Math.min(this.wide / 2, this.tall / 2, Math.max(0, round - parseFloat(this.style.borderTopWidth) + 1));
     this.pixel = Math.min(2, devicePixelRatio || 1);
     canvas.width = Math.max(1, Math.round(this.wide * this.pixel));
     canvas.height = Math.max(1, Math.round(this.tall * this.pixel));

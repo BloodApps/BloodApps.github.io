@@ -30,5 +30,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # GitHub lists a new artifact a moment late, and deploy-pages does not look twice.
+      - run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v5
