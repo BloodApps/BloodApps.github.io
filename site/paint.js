@@ -253,7 +253,8 @@ export async function open(changed) {
   const cells = await load('img/cells.webp');
   large = spread(cells, cells.width / 8);
   small = spread(cells, 32);
-  const maps = await load('img/bags.webp');
+  const maps = await load('img/bags.webp').catch(() => null);
+  if (!maps) return changed(false);
   sheet.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
     changed(false);

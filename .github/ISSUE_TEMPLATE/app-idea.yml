@@ -5,7 +5,7 @@ labels: ["app idea"]
 body:
   - type: markdown
     attributes:
-      value: All BloodApps apps are written in the programming language [Blood](https://blood-lang.org/). You need not know it to suggest one.
+      value: All BloodApps apps are to be written in the programming language [Blood](https://blood-lang.org/). You need not know it to suggest one.
   - type: textarea
     id: problem
     attributes:

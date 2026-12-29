@@ -48,11 +48,11 @@
 
       <!--
         The rack. Each app is one bag. To add an app, copy the first <li> and change the text.
-        data-fill is how full the bag is, from 0 (empty) to 1.
+        --fill is how full the bag is, from 0 (empty) to 1.
         With four or more bags, visitors can push the rack sideways.
       -->
       <ul class="rack" aria-label="Our apps">
-        <li class="bag" data-fill="0.86">
+        <li class="bag" style="--fill: 0.86">
           <a class="label" href="https://bloodapps.github.io/BloodRunner/">
             <svg class="code" viewBox="0 0 156 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v1h-2zM3 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM17 0h2v1h-2zM22 0h1v1h-1zM26 0h2v1h-2zM29 0h3v1h-3zM33 0h1v1h-1zM37 0h3v1h-3zM41 0h2v1h-2zM44 0h1v1h-1zM48 0h3v1h-3zM52 0h2v1h-2zM55 0h1v1h-1zM57 0h2v1h-2zM62 0h1v1h-1zM66 0h2v1h-2zM71 0h1v1h-1zM73 0h3v1h-3zM77 0h2v1h-2zM80 0h3v1h-3zM84 0h3v1h-3zM88 0h1v1h-1zM90 0h3v1h-3zM96 0h2v1h-2zM99 0h1v1h-1zM101 0h3v1h-3zM107 0h2v1h-2zM110 0h1v1h-1zM114 0h2v1h-2zM117 0h1v1h-1zM121 0h2v1h-2zM126 0h1v1h-1zM128 0h3v1h-3zM132 0h2v1h-2zM136 0h3v1h-3zM141 0h1v1h-1zM143 0h2v1h-2zM148 0h3v1h-3zM152 0h1v1h-1zM154 0h2v1h-2z"/></svg>
             <strong>BloodRunner</strong>
@@ -60,13 +60,13 @@
             <span class="foot"><span>Windows, Linux, macOS</span> <span>In development</span></span>
           </a>
         </li>
-        <li class="bag small" data-fill="0">
+        <li class="bag small" style="--fill: 0">
           <a class="label" href="#idea">
             <strong>Empty</strong>
             <span>Suggest the next app</span>
           </a>
         </li>
-        <li class="bag small low" data-fill="0" aria-hidden="true"></li>
+        <li class="bag small low" style="--fill: 0" aria-hidden="true"></li>
       </ul>
     </section>
 
@@ -140,10 +140,10 @@
       <h3 class="how">How your change gets in</h3>
       <div class="line">
         <ol class="steps">
-          <li class="bag step" data-fill=".3"><div class="label"><b>Pick an issue</b> or open one. Wait with larger changes until it is marked as ready.</div></li>
-          <li class="bag step" data-fill=".52"><div class="label"><b>Say that you are on it</b> in a comment, so nobody does the work twice.</div></li>
-          <li class="bag step" data-fill=".74"><div class="label"><b>Open a pull request</b> from your fork. A draft is fine if you are stuck.</div></li>
-          <li class="bag step" data-fill=".9"><div class="label"><b>The maintainer merges it</b> when the tests pass and all comments are resolved.</div></li>
+          <li class="bag step" style="--fill: .3"><div class="label"><b>Pick an issue</b> or open one. Wait with larger changes until it is marked as ready.</div></li>
+          <li class="bag step" style="--fill: .52"><div class="label"><b>Say that you are on it</b> in a comment, so nobody does the work twice.</div></li>
+          <li class="bag step" style="--fill: .74"><div class="label"><b>Open a pull request</b> from your fork. A draft is fine if you are stuck.</div></li>
+          <li class="bag step" style="--fill: .9"><div class="label"><b>The maintainer merges it</b> when the tests pass and all comments are resolved.</div></li>
         </ol>
       </div>
       <p><a href="https://github.com/BloodApps/BloodRunner/blob/main/CONTRIBUTING.md">Read the full guide for contributors</a></p>

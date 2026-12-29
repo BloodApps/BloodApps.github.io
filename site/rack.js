@@ -21,15 +21,16 @@ let sharp = 1; // Canvas pixels for each CSS pixel
 
 const bags = [...document.querySelectorAll('.bag')].map((element, i) => {
   const step = steps.indexOf(element);
+  const fill = Number(element.style.getPropertyValue('--fill'));
   const tip = document.createElement('span');
   tip.className = 'tip';
   element.append(tip);
   return {
     element,
     home: step < 0 ? rack : line,
-    fill: Number(element.dataset.fill),
+    fill,
     open: step >= 0 ? [1, 1] : i === 0 ? [1, 0] : [0, 0], // Which of the two ports have a tube
-    wall: step < 0 ? (Number(element.dataset.fill) ? [0.68, 0.2, 0.04] : [0.5, 0.3, 0.08]) : [0.2, 0.0, 0.03],
+    wall: step < 0 ? (fill ? [0.68, 0.2, 0.04] : [0.5, 0.3, 0.08]) : [0.2, 0.0, 0.03],
     seed: i * 1.7,
     angle: still.matches ? 0 : [0.13, 0.1, 0.16][i % 3] * (step < 0 ? 1 : 0.4), speed: 0, // The bag
     tilt: 0, tiltSpeed: 0, // The surface of the blood
@@ -75,6 +76,7 @@ const plasma = document.querySelector('.plasma');
 const cells = document.querySelector('.cells');
 const tube = canvasIn(plasma, 'tube');
 let lane;
+let stale = false; // The window has moved, and only what is in it has been drawn.
 
 function setSize(canvas, left, top, width, height, scale = sharp) {
   canvas.style.left = `${left}px`;
@@ -106,6 +108,7 @@ function measureTube() {
 }
 
 function showTube() {
+  stale = false;
   const bag = bags[0];
   const end = port(bag, 0);
   const x = lane.left + end.x - lane.from;
@@ -131,6 +134,7 @@ const loops = canvasIn(line, 'loops');
 let hung = [];
 
 function measureLoops() {
+  loops.style.width = 0; // Its old width must not count.
   const box = line.getBoundingClientRect();
   const scrolls = getComputedStyle(line).overflowX === 'auto' && line.scrollWidth > line.clientWidth;
   // People without a mouse need to reach the steps on the right.
@@ -139,7 +143,8 @@ function measureLoops() {
   const left = scrolls ? 0 : -box.left;
   const first = chain[0];
   const top = first.drop + first.width * 1.45;
-  hung = chain.map((bag) => ({ x: bag.element.offsetLeft - left, y: bag.element.offsetTop - top }));
+  const list = first.element.parentElement;
+  hung = chain.map((bag) => ({ x: list.offsetLeft + bag.element.offsetLeft - left, y: list.offsetTop + bag.element.offsetTop - top }));
   setSize(loops, left, top, scrolls ? line.scrollWidth : innerWidth, line.offsetHeight - top);
   loops.wide = !scrolls;
 }
@@ -290,7 +295,7 @@ let last = 0;
 let time = 0;
 let flowed = 4; // How long the blood has been flowing, in seconds of an even flow
 let count = 0;
-let slow = 0;
+let slow = 0; // Seconds of slow pictures
 
 function frame(now) {
   const real = last ? (now - last) / 1000 : 0.016;
@@ -316,14 +321,14 @@ function frame(now) {
     // The cells in a bag that hangs still drift so slowly that every third picture is enough.
     if (bag.moving || (flows && bag.fill && (count + i) % 3 === 0)) showBag(bag);
   });
-  if (top || (flows && inView(plasma))) showTube();
+  if (stale || top || (flows && inView(plasma))) showTube();
   if (low || (flows && inView(line))) showLoops();
   if (waves) showSurface();
   if (inView(crowd) && (waves || pushed || flows)) showCrowd();
 
   // Too much for this computer: first fewer pixels, then a still picture.
-  slow = clamp(slow + (real > 0.045 && real < 1 ? 1 : -2), 0, 45);
-  if (slow === 45) {
+  slow = Math.max(0, slow + (real > 0.045 ? Math.min(real, 1) : -2 * real));
+  if (slow > 1.5) {
     slow = 0;
     if (sharp > 1) {
       limit = 1;
@@ -396,6 +401,7 @@ wake();
 open(changed).catch((error) => console.warn('No pictures of blood:', error));
 new ResizeObserver(rest).observe(plasma);
 new ResizeObserver(rest).observe(line);
+addEventListener('resize', rest);
 document.fonts?.ready.then(rest);
 document.addEventListener('visibilitychange', wake);
 const watch = new IntersectionObserver((entries) => {
@@ -456,10 +462,9 @@ let scrolled = scrollY;
 addEventListener('scroll', () => {
   const by = clamp(scrollY - scrolled, -80, 80);
   scrolled = scrollY;
-  if (still.matches || paused) { // Only what is in the window has been drawn.
-    if (!running) showTube();
-    if (still.matches) return;
-  }
+  stale = true;
+  if (!running) showTube();
+  if (still.matches) return;
   const top = cells.getBoundingClientRect().top;
   if (top > 0 && top < innerHeight) {
     for (let i = 0; i <= POINTS; i++) fast[i] += by * 0.35 * Math.sin(i * 0.32 + scrollY * 0.004);

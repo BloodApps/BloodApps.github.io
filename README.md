@@ -1,6 +1,6 @@
 # bloodapps.org
 
-The website of [BloodApps](https://github.com/BloodApps), an open source organization. BloodRunner is its first app. All apps are written in the programming language [Blood](https://blood-lang.org/) ([source](https://github.com/anomalyco/blood)). BloodRunner still runs on TypeScript and Rust, and its rewrite is planned.
+The website of [BloodApps](https://github.com/BloodApps), an open source organization. BloodRunner is its first app. All apps are to be written in the programming language [Blood](https://blood-lang.org/) ([source](https://github.com/anomalyco/blood)). BloodRunner still runs on TypeScript and Rust, and its rewrite is planned.
 
 - [Ask to join](https://github.com/BloodApps/BloodApps.github.io/issues/new?template=join.yml)
 - [Suggest an app](https://github.com/BloodApps/BloodApps.github.io/issues/new?template=app-idea.yml)
@@ -13,7 +13,7 @@ Every push to `main` that changes `site/` publishes the page through GitHub Page
 
 ### Add an app
 
-Copy the first `<li class="bag">` in `site/index.html` and change the link and the text. `data-fill` says how full the bag is, from 0 to 1. Three bags fit next to the title. With four or more, visitors can push the rack sideways.
+Copy the first `<li class="bag">` in `site/index.html` and change the link and the text. `--fill` says how full the bag is, from 0 to 1. Three bags fit next to the title. With four or more, visitors can push the rack sideways.
 
 ### Files
 
