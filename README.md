@@ -25,6 +25,7 @@ Copy the first `<li class="bag">` in `site/index.html` and change the link and t
 | `site/paint.js` | Draws them, with WebGL2 and canvas |
 | `site/liquid.js` | Draws thick, shiny blood with drops and strings, with WebGL2 |
 | `site/fill.js` | Fills the window with blood on the way to BloodRunner, whose page lets it drain |
+| `logo/draw.py` | Draws the logo, a drop made of four app tiles, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
 | `site/img/bags.webp`, `hook.webp`, `tip.webp` | Pictures of the 3D models in [`models/`](models/README.md) |
 
 The page loads nothing from other hosts and does not track anyone. Please keep it that way.
