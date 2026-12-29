@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloodApps: open source apps that anyone can work on</title>
+<meta name="description" content="BloodApps is an open source organization. BloodRunner is its first app. Anyone can help, become a member or suggest the next app.">
+<meta name="theme-color" content="#f2cd78">
+<link rel="canonical" href="https://bloodapps.org/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<link rel="preload" href="fonts/anybody-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BloodApps">
+<meta property="og:title" content="We build apps in the open">
+<meta property="og:description" content="BloodApps is an open source organization. BloodRunner is its first app, and anyone can join in.">
+<meta property="og:url" content="https://bloodapps.org/">
+<meta property="og:image" content="https://bloodapps.org/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A full blood bag labelled BloodRunner hangs next to two empty ones and the words: We build apps in the open.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M32 4C38 17 52 25 52 40A20 20 0 0 1 12 40C12 25 26 17 32 4Z" fill="#d0112b"/></svg>BloodApps</a>
+  <nav aria-label="Main">
+    <a href="#apps">Apps</a>
+    <a href="#join">Join in</a>
+    <a href="#rules">Rules</a>
+    <a href="https://github.com/BloodApps">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- Plasma: what there is. -->
+  <div class="plasma">
+    <section class="hero wrap" id="top">
+      <div class="hero-text">
+        <h1><span class="l1">We build </span><span class="l2">apps in the </span><span class="l3">open</span></h1>
+        <p>BloodApps is an open source organization. BloodRunner is our first app, and there is room for more. Anyone can help: with code, with a test on their own computer or with an idea for the next app.</p>
+        <p class="actions"><a class="btn" href="#join">Join in</a> <a class="btn ghost" href="#apps">See BloodRunner</a></p>
+      </div>
+
+      <!--
+        The rack. Each app is one bag. To add an app, copy the first <li> and change the text.
+        data-fill is how full the bag is, from 0 (empty) to 1.
+        With four or more bags, visitors can push the rack sideways.
+      -->
+      <ul class="rack" aria-label="Our apps">
+        <li class="bag" data-fill="0.86">
+          <a class="label" href="https://bloodapps.github.io/BloodRunner/">
+            <svg class="code" viewBox="0 0 156 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v1h-2zM3 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM17 0h2v1h-2zM22 0h1v1h-1zM26 0h2v1h-2zM29 0h3v1h-3zM33 0h1v1h-1zM37 0h3v1h-3zM41 0h2v1h-2zM44 0h1v1h-1zM48 0h3v1h-3zM52 0h2v1h-2zM55 0h1v1h-1zM57 0h2v1h-2zM62 0h1v1h-1zM66 0h2v1h-2zM71 0h1v1h-1zM73 0h3v1h-3zM77 0h2v1h-2zM80 0h3v1h-3zM84 0h3v1h-3zM88 0h1v1h-1zM90 0h3v1h-3zM96 0h2v1h-2zM99 0h1v1h-1zM101 0h3v1h-3zM107 0h2v1h-2zM110 0h1v1h-1zM114 0h2v1h-2zM117 0h1v1h-1zM121 0h2v1h-2zM126 0h1v1h-1zM128 0h3v1h-3zM132 0h2v1h-2zM136 0h3v1h-3zM141 0h1v1h-1zM143 0h2v1h-2zM148 0h3v1h-3zM152 0h1v1h-1zM154 0h2v1h-2z"/></svg>
+            <strong>BloodRunner</strong>
+            <span>Runs large AI models on your own PC</span>
+            <span class="foot"><span>Windows, Linux, macOS</span> <span>In development</span></span>
+          </a>
+        </li>
+        <li class="bag small" data-fill="0">
+          <a class="label" href="#idea">
+            <strong>Empty</strong>
+            <span>Suggest the next app</span>
+          </a>
+        </li>
+        <li class="bag small low" data-fill="0" aria-hidden="true"></li>
+      </ul>
+    </section>
+
+    <section class="app wrap" id="apps">
+      <div class="app-text">
+        <h2>BloodRunner runs large AI models on the PC you have</h2>
+        <p>It runs models that are much larger than the memory of your graphics card. A card with 8 GB is enough, and the larger models also need 16 GB of RAM or more. You can chat, let the AI work with your files, make images, or connect other programs through a local API. No account, no cloud.</p>
+        <dl>
+          <dt>Status</dt><dd>In development. There is no release yet, so for now you build it from source.</dd>
+          <dt>Runs on</dt><dd>Windows, Linux and Macs with Apple Silicon</dd>
+          <dt>License</dt><dd>MIT</dd>
+          <dt>Origin</dt><dd>It grew out of <a href="https://github.com/LocalMaxxer/LocalMaxxer">LocalMaxxer</a> and is now an independent project.</dd>
+        </dl>
+        <p class="actions"><a class="btn" href="https://bloodapps.github.io/BloodRunner/">Visit the BloodRunner website</a> <a class="btn ghost" href="https://github.com/BloodApps/BloodRunner">Read the code</a></p>
+      </div>
+      <img src="img/bloodrunner.webp" width="1920" height="1200" loading="lazy" alt="The chat window of BloodRunner">
+    </section>
+  </div>
+
+  <!-- Red cells: who makes it. rack.js moves the line between the two. -->
+  <div class="cells">
+    <svg class="surface" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="coat" d="M0 14H100V40H0Z"/><path class="red" d="M0 24H100V40H0Z"/></svg>
+
+    <section class="wrap" id="join">
+      <h2>Give what you can</h2>
+      <p class="lead">You need no invitation and no membership to start. Pick something that suits you.</p>
+      <div class="ways">
+        <div>
+          <h3>Without writing code</h3>
+          <ul>
+            <li><a href="https://github.com/BloodApps/BloodRunner/issues/5">Test BloodRunner on your graphics card</a> and tell us what works. You have to build it first.</li>
+            <li><a href="https://github.com/BloodApps/BloodRunner/issues/6">Try the terminal command</a> on Windows or macOS.</li>
+            <li><a href="https://github.com/BloodApps/BloodRunner/tree/main/docs">Correct the documentation</a>. Small fixes need no issue.</li>
+            <li><a href="https://github.com/BloodApps/BloodRunner/discussions">Answer questions</a> or share your results in Discussions.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>With code</h3>
+          <ul>
+            <li><a href="https://github.com/BloodApps/BloodRunner/labels/status%3A%20ready">Ready issues</a> are agreed on, and anyone may take one.</li>
+            <li><a href="https://github.com/BloodApps/BloodRunner/labels/good%20first%20issue">Good first issues</a> are small and well described.</li>
+            <li>Today the app is written in TypeScript and the engine in Rust. <a href="https://github.com/BloodApps/BloodRunner/issues/21">A rewrite in the language Blood</a> is planned.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="how">How your change gets in</h3>
+      <ol class="steps">
+        <li><b>Pick an issue</b> or open one. Wait with larger changes until it is marked as ready.</li>
+        <li><b>Say that you are on it</b> in a comment, so nobody does the work twice.</li>
+        <li><b>Open a pull request</b> from your fork. A draft is fine if you are stuck.</li>
+        <li><b>The maintainer merges it</b> when the tests pass and all comments are resolved.</li>
+      </ol>
+      <p><a href="https://github.com/BloodApps/BloodRunner/blob/main/CONTRIBUTING.md">Read the full guide for contributors</a></p>
+    </section>
+
+    <section class="wrap doors">
+      <div id="member">
+        <h2>Become a member</h2>
+        <p>Members belong to BloodApps on GitHub. You can show the membership on your profile, and issues can be assigned to you. Merging stays with the maintainer.</p>
+        <p>Tell us in a short form what you would like to work on. The maintainer reads it and sends you an invitation on GitHub. The form is public, and you need a GitHub account.</p>
+        <p class="actions"><a class="btn" href="https://github.com/BloodApps/BloodApps.github.io/issues/new?template=join.yml">Ask to join</a></p>
+      </div>
+      <div id="idea">
+        <h2>Suggest the next app</h2>
+        <p>There are empty bags left. Describe the problem your app solves, who has that problem, and whether you would help to build it.</p>
+        <p>You can also bring an app that you have already started. It has to be open source.</p>
+        <p class="actions"><a class="btn" href="https://github.com/BloodApps/BloodApps.github.io/issues/new?template=app-idea.yml">Suggest an app</a></p>
+      </div>
+    </section>
+
+    <section class="wrap" id="rules">
+      <h2>What we agree on</h2>
+      <dl class="rules">
+        <div><dt>Everything is open source</dt><dd>Code, issues and reviews are public on GitHub. What you contribute to BloodRunner is released under the MIT license.</dd></div>
+        <div><dt>We are kind to each other</dt><dd>Also to beginners. The <a href="https://github.com/BloodApps/BloodRunner/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a> applies everywhere.</dd></div>
+        <div><dt>You may use AI tools</dt><dd>You are still the author. Read and test every line, and say what you used AI for.</dd></div>
+        <div><dt>Security problems stay private</dt><dd>Until they are fixed. Please use the <a href="https://github.com/BloodApps/BloodRunner/security/advisories/new">private report</a> and not a public issue.</dd></div>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>BloodApps is a small open source organization, run in spare time. An answer can take a while.</p>
+    <p class="links"><a href="https://github.com/BloodApps">BloodApps on GitHub</a> <a href="https://bloodapps.github.io/BloodRunner/">BloodRunner</a> <a href="https://github.com/BloodApps/BloodRunner/discussions">Discussions</a> <a href="https://github.com/BloodApps/BloodApps.github.io">Source of this page</a></p>
+  </div>
+</footer>
+<script type="module" src="rack.js"></script>
+</body>
+</html>

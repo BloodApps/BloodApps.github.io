@@ -1,0 +1,43 @@
+name: Ask to join
+description: Become a member of BloodApps
+title: "Join: "
+labels: ["join"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You do not have to be a member to contribute. Membership is for people who want to stay.
+        This form is public. Please do not write anything private in it.
+  - type: textarea
+    id: work
+    attributes:
+      label: What would you like to work on?
+      description: An app, an issue or a topic. A few sentences are enough.
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How would you like to help?
+      multiple: true
+      options:
+        - Code
+        - Testing on my hardware
+        - Documentation
+        - Design
+        - Answering questions
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: before
+    attributes:
+      label: Have you contributed already?
+      description: Links to issues, pull requests or discussions. It is fine if there are none.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I have read the [Code of Conduct](https://github.com/BloodApps/BloodRunner/blob/main/CODE_OF_CONDUCT.md) and will follow it.
+          required: true

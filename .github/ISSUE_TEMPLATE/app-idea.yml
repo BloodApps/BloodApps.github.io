@@ -1,0 +1,37 @@
+name: Suggest an app
+description: An idea for the next app, or one that you have already started
+title: "App: "
+labels: ["app idea"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does the app solve?
+    validations:
+      required: true
+  - type: textarea
+    id: people
+    attributes:
+      label: Who has this problem, and what do they use today?
+    validations:
+      required: true
+  - type: textarea
+    id: app
+    attributes:
+      label: What would the app do?
+      description: The smallest version that would already be useful.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Is there code already?
+      description: A link, if you have started.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Your part
+      options:
+        - label: I would like to help build it.
+        - label: I agree that the app will be open source.
+          required: true
