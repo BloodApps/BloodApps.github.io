@@ -7,6 +7,8 @@
     "directory": "./site",
     "not_found_handling": "404-page"
   },
+  // Pull requests get a preview at an address of their own. Cloudflare needs this block for it, even if it is empty.
+  "previews": {},
   // Cloudflare creates the DNS records and the certificates for these names by itself.
   "routes": [
     { "pattern": "bloodapps.org", "custom_domain": true },
