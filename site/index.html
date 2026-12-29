@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A full blood bag labelled BloodRunner hangs on a steel rail next to two empty ones and the words: We build apps in the open.">
 <meta name="twitter:card" content="summary_large_image">
-<style>.blood-in::after { content: ""; position: fixed; inset: 0; z-index: 99; background: #a80a20; animation: drained .3s 4s forwards; } .blood-in.fades::after { animation-delay: 0s; } @keyframes drained { to { opacity: 0; visibility: hidden; } }</style>
+<style>.blood-in::after { content: ""; position: fixed; inset: 0; z-index: 99; background: #a80a20; animation: drained .3s 4s forwards; } .blood-in.fades::after { animation: faded .4s forwards; } @keyframes drained { to { opacity: 0; visibility: hidden; } } @keyframes faded { to { opacity: 0; visibility: hidden; } }</style>
 <script>
   // Who arrives from another page of BloodApps, also with back or forward, starts in blood. blood.js lets it drain.
   {

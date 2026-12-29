@@ -185,11 +185,12 @@ function play(make, time, done) {
   const width = innerWidth, height = innerHeight;
   const at = make(width, height);
   const scale = Math.min(devicePixelRatio || 1, 1.5, 1600 / width);
-  let first = 0;
+  let first = -1;
   const draw = (now) => {
     if (canvas !== own) return;
-    first ||= now;
-    const part = Math.min(1, (now - first) / time);
+    // The first picture takes longer, because the graphics card gets ready. The clock starts after it.
+    if (first <= 0) first = first ? 0 : now;
+    const part = first ? Math.min(1, (now - first) / time) : 0;
     painter.draw({ width, height, scale, ...at(part) });
     root.classList.remove('blood-in'); // From here on, the canvas covers the page.
     if (part < 1) requestAnimationFrame(draw);
@@ -221,6 +222,8 @@ async function arrive() {
   // The blood uncovers a finished page, but nobody waits long for it.
   const loaded = document.readyState === 'complete' || new Promise((done) => addEventListener('load', done, { once: true }));
   await Promise.race([Promise.all([loaded, document.fonts.ready]), wait(900)]);
+  // On a slow connection the red cover has already left. Then nobody wants to see red again.
+  if (getComputedStyle(root, '::after').visibility === 'hidden') return root.classList.remove('blood-in');
   if (cover()) {
     canvas.style.pointerEvents = 'none';
     return play(ebb, DRAIN, clear);
@@ -262,7 +265,12 @@ addEventListener('pageshow', (event) => {
   if (!event.persisted) return;
   clear();
   if (history.state?.away) note({ away: false });
-  if (root.classList.contains('blood-in')) arrive();
+  if (!root.classList.contains('blood-in')) return;
+  // Starts the time of the cover again. It may have run on while the page was away.
+  root.classList.remove('blood-in');
+  void root.offsetWidth;
+  root.classList.add('blood-in');
+  arrive();
 });
 
 if (root.classList.contains('blood-in')) arrive();
