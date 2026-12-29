@@ -23,10 +23,5 @@ for row, kind in enumerate(("full", "empty")):
             grey = 0.3 + 0.7 * np.clip((grey - low) / (high - low), 0, 1)
         sheet[row * H : (row + 1) * H, column * W : (column + 1) * W] = grey * alpha
 Image.fromarray((sheet * 255 + 0.5).astype(np.uint8)).convert("RGB").save(f"{target}/bags.webp", quality=84, method=6)
-# A little darker and cooler, so that the cells fade into the red of the page.
-red = np.asarray(Image.open(f"{source}/cells.png"), np.float32)
-red = np.stack([red[..., 0] * 0.95, red[..., 1], red[..., 2] + red[..., 0] * 0.07, red[..., 3]], -1)
-cells = Image.fromarray(np.clip(red, 0, 255).astype(np.uint8))
-cells.save(f"{target}/cells.webp", quality=86, alpha_quality=90, method=6)
 for name in ("hook", "tip"):
     Image.open(f"{source}/{name}.png").resize((120, 234), Image.LANCZOS).save(f"{target}/{name}.webp", quality=92, method=6)

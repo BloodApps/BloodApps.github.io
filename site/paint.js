@@ -1,82 +1,15 @@
-// Pictures for rack.js: the blood bags (WebGL2, without a library), the red blood cells and the tubes.
+// Pictures for rack.js: the blood bags (WebGL2, without a library) and the tubes.
 // The shapes come from 3D models, see ../models. How full a bag is and how its blood moves is worked out here.
-
-const TAU = Math.PI * 2;
 
 /** What a picture of a bag shows, in units of half a bag's width: half width, top and bottom. The bag is 2 wide and 3 high. */
 export const VIEW = [1.3, 1.6, 2.1];
 /** The ends of the two ports of a full bag, from the middle of the bag. */
 export const PORTS = [[-0.32, 1.76], [0.32, 1.76]];
 
-/* ---------- Red blood cells: 32 pictures of one that tumbles ---------- */
-
-const TURNS = 32;
-let large, small; // The same pictures in two sizes, because small cells look better when drawn from a small picture
-
 function load(name) {
   const image = new Image();
   image.src = new URL(name, import.meta.url);
   return image.decode().then(() => image);
-}
-
-// Every picture gets a clear border, so that nothing of its neighbours shows when it is made smaller.
-function spread(image, side) {
-  const from = image.width / 8;
-  const slot = Math.round(side * 1.25);
-  const canvas = document.createElement('canvas');
-  canvas.width = slot * 8;
-  canvas.height = slot * 4;
-  const one = document.createElement('canvas');
-  one.width = one.height = from;
-  const cut = one.getContext('2d');
-  const page = canvas.getContext('2d');
-  page.imageSmoothingQuality = 'high';
-  for (let n = 0; n < TURNS; n++) {
-    cut.clearRect(0, 0, from, from);
-    cut.drawImage(image, -(n % 8) * from, -(n >> 3) * from);
-    page.drawImage(one, (n % 8) * slot, (n >> 3) * slot, side, side);
-  }
-  return { canvas, side, slot };
-}
-
-export function drawCell(page, x, y, radius, turn, lean = 0) {
-  if (!large) return;
-  const n = ((Math.floor(turn * TURNS) % TURNS) + TURNS) % TURNS;
-  const { canvas, side, slot } = radius < 9 ? small : large;
-  const r = radius * 1.15;
-  const cos = Math.cos(lean), sin = Math.sin(lean);
-  page.save();
-  page.transform(cos, sin, -sin, cos, x, y);
-  page.drawImage(canvas, (n % 8) * slot, (n >> 3) * slot, side, side, -r, -r, 2 * r, 2 * r);
-  page.restore();
-}
-
-/** The same numbers on every visit. */
-export function dice(seed) {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-// A square full of cells that can be repeated in every direction. The bags are filled with it.
-function tile() {
-  const side = 512;
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = side;
-  const page = canvas.getContext('2d');
-  const next = dice(7);
-  for (let i = 0; i < 210; i++) {
-    const x = next() * side, y = next() * side, r = 27 + next() * 7, turn = next(), lean = (next() - 0.5) * 1.2;
-    page.filter = `brightness(${0.62 + 0.42 * (i / 210)})`;
-    for (const dx of [-side, 0, side]) for (const dy of [-side, 0, side]) {
-      if (x + dx > -45 && x + dx < side + 45 && y + dy > -45 && y + dy < side + 45) drawCell(page, x + dx, y + dy, r, turn, lean);
-    }
-  }
-  return canvas;
 }
 
 /* ---------- Bags ---------- */
@@ -92,11 +25,10 @@ const FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 vAt; out vec4 color;
 uniform sampler2D uMaps;  // Two rows (full, empty) with four pictures: thickness, reflection from two sides, shade
-uniform sampler2D uCells;
 uniform vec3 uView, uWall;
 uniform vec2 uDown;       // Direction of gravity for the blood, seen from the bag
 uniform vec2 uOpen;       // 1 where a tube is plugged into a port
-uniform float uFill, uWave, uTime, uDrift, uTurn, uPixel, uSeed;
+uniform float uFill, uWave, uTime, uTurn, uPixel;
 
 float box(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
 void over(inout vec4 under, vec3 c, float a) { under = vec4(c * a + under.rgb * (1.0 - a), a + under.a * (1.0 - a)); }
@@ -106,10 +38,8 @@ vec2 at(vec2 p, float column) {
   return vec2((column + uv.x) / 4.0, (uv.y + (uFill > 0.0 ? 0.0 : 1.0)) / 2.0);
 }
 float map(vec2 p, float column) { return texture(uMaps, at(p, column)).r; }
+float blurredZ(vec2 p) { return textureLod(uMaps, at(p, 0.0), 3.0).r; }
 float blurred(vec2 p, float level) { return textureLod(uMaps, at(p, 3.0), level).r; }
-vec4 crowd(vec2 p, float size, float speed) {
-  return texture(uCells, (p + vec2(uSeed * 0.37, uDrift * speed + uSeed * 0.61)) / size, -0.4);
-}
 
 void main() {
   vec2 p = vAt;
@@ -173,18 +103,18 @@ void main() {
       float front = smoothstep(-aa, aa, deep - open);
 
       // Thin blood lets the light through, thick blood is nearly black.
-      vec3 through = exp(-vec3(0.95, 7.5, 6.2) * (z * 2.3 + 0.05)) * vec3(1.02, 0.62, 0.45) + vec3(0.07, 0.0, 0.012);
-      through *= 0.72 + 0.5 * light;
-      vec3 blood = mix(vec3(0.55, 0.02, 0.07), through, front);
+      float sunk = smoothstep(0.0, 1.9, deep);
+      vec3 through = exp(-vec3(1.25, 6.0, 4.6) * (z * 1.9 + 0.12 + 0.35 * sunk)) * vec3(0.92, 0.5, 0.42) + vec3(0.085, 0.0, 0.01);
+      through *= 0.62 + 0.55 * light;
+      vec3 blood = mix(vec3(0.5, 0.018, 0.05), through, front);
 
-      // Full of cells at the top. Further down they fade into the plain color.
-      float far = smoothstep(0.02, 1.35, deep + (z - 0.25) * 0.2);
-      vec4 back = crowd(p * 1.0 + 0.31, 0.92, 0.022);
-      vec4 near = crowd(p, 1.28, 0.04);
-      float dim = 0.5 + 0.62 * light;
-      blood = mix(blood, back.rgb / max(back.a, 0.01) * 0.5 * dim, back.a * (1.0 - smoothstep(0.0, 1.0, far * 1.15)) * 0.85);
-      blood = mix(blood, near.rgb / max(near.a, 0.01) * dim, near.a * pow(1.0 - far, 1.7));
       blood *= 0.72 + 0.28 * smoothstep(0.0, 0.22, z);
+      // A window that is mirrored in the round, wet front
+      vec2 far = vec2(0.09, 0.0);
+      vec2 round_ = vec2(blurredZ(p + far.xy) - blurredZ(p - far.xy), blurredZ(p + far.yx) - blurredZ(p - far.yx)) / 0.18;
+      vec2 mirror = abs(round_ - vec2(0.42, 0.1)) - vec2(0.13, 0.3);
+      float pane = 1.0 - smoothstep(-0.05, 0.07, max(mirror.x, mirror.y));
+      blood += vec3(1.0, 0.72, 0.68) * pane * 0.2 * front;
 
       over(film, vec3(0.72, 0.05, 0.1), 0.16 * (1.0 - wet) * chamber);  // What stays on the film
       over(film, blood, wet * 0.985);
@@ -202,14 +132,13 @@ let gl;
 let place;
 const sheet = document.createElement('canvas');
 
-function texture(unit, image, repeat) {
-  gl.activeTexture(gl.TEXTURE0 + unit);
+function texture(image) {
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
   gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-  for (const way of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, way, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+  for (const way of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, way, gl.CLAMP_TO_EDGE);
 }
 
 function start(maps) {
@@ -237,22 +166,17 @@ function start(maps) {
     const { name } = gl.getActiveUniform(program, i);
     place[name] = gl.getUniformLocation(program, name);
   }
-  texture(0, maps, false);
-  texture(1, tile(), true);
+  texture(maps);
   gl.uniform1i(place.uMaps, 0);
-  gl.uniform1i(place.uCells, 1);
   gl.uniform3f(place.uView, ...VIEW);
   return true;
 }
 
 /**
  * Loads the pictures. `changed(ok)` is called when bags can be drawn, and again when the browser takes the graphics
- * away (false) or gives them back (true). The cells work without WebGL.
+ * away (false) or gives them back (true). The tubes work without WebGL.
  */
 export async function open(changed) {
-  const cells = await load('img/cells.webp');
-  large = spread(cells, cells.width / 8);
-  small = spread(cells, 32);
   const maps = await load('img/bags.webp').catch(() => null);
   if (!maps) return changed(false);
   sheet.addEventListener('webglcontextlost', (event) => {
@@ -263,7 +187,7 @@ export async function open(changed) {
   changed(start(maps));
 }
 
-export function drawBag(canvas, bag, time, drift) {
+export function drawBag(canvas, bag, time) {
   const { width, height } = canvas;
   if (!width || !height) return;
   if (sheet.width !== width || sheet.height !== height) {
@@ -278,9 +202,7 @@ export function drawBag(canvas, bag, time, drift) {
   gl.uniform1f(place.uFill, bag.fill);
   gl.uniform1f(place.uWave, bag.wave);
   gl.uniform1f(place.uTime, time);
-  gl.uniform1f(place.uDrift, drift);
   gl.uniform1f(place.uTurn, bag.turn + bag.angle * 0.8);
-  gl.uniform1f(place.uSeed, bag.seed);
   gl.uniform1f(place.uPixel, (VIEW[0] * 2) / width);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   const page = canvas.getContext('2d');
@@ -318,6 +240,7 @@ export function follow(curves, step = 4) {
 /** A clear tube with blood in it. `flow` is how far the blood has come, in pixels. Only what lies between top and bottom is drawn. */
 export function drawTube(page, { points, step }, width, flow, top = -Infinity, bottom = Infinity, shadow = '#7a3a1024') {
   const seen = (p) => p[1] > top - 40 && p[1] < bottom + 40;
+  const lost = Math.max(0, points.findIndex(seen)) * step; // The dashes start with the part in view.
   const line = (aside, fall = 0) => {
     page.beginPath();
     let pen = false;
@@ -341,27 +264,44 @@ export function drawTube(page, { points, step }, width, flow, top = -Infinity, b
   stroke('#a5857299', 1);
   stroke('#fff6ea', 0.88);
   stroke('#c79a8c', 0.78);
-  stroke('#5d0614', 0.71);
-  stroke('#8a0c1f', 0.4);
-  // The cells in the middle are faster than those at the wall.
-  const total = points.length * step;
-  const r = width * 0.215;
-  for (const [aside, speed, gap, seed] of [[0.13, 0.72, 1.02, 11], [-0.13, 0.72, 1.1, 23], [0, 1, 1.24, 5]]) {
-    const every = r * 2 * gap;
-    const come = flow * speed;
-    const first = Math.floor(-come / every);
-    for (let k = first; ; k++) {
-      const s = k * every + come;
-      if (s >= total) break;
-      if (s < r || s > total - r) continue;
-      const p = points[Math.floor(s / step)];
-      if (!p || !seen(p)) continue;
-      const own = Math.abs(Math.sin(k * 12.9898 + seed) * 43758.5453) % 1;
-      const off = (aside + (own - 0.5) * 0.06) * width;
-      const on = s % step;
-      drawCell(page, p[0] + p[2] * on - p[3] * off, p[1] + p[3] * on + p[2] * off, r * (0.9 + own * 0.25), own + s * 0.004 * (own > 0.5 ? 1 : -1), Math.atan2(p[3], p[2]) + own * TAU);
+  stroke('#4d0410', 0.71);
+  stroke('#75081a', 0.42);
+  // The blood is not even: brighter and darker stretches pass, and now and then a small bubble.
+  page.lineCap = 'round';
+  for (const [color, wide, dashes, speed] of [['#a50e222e', 0.46, [70, 46, 24, 88], 1], ['#c81a3028', 0.24, [38, 74, 16, 52], 1.12], ['#2c02083c', 0.42, [30, 102, 52, 63], 0.94]]) {
+    const all = dashes.reduce((a, b) => a + b);
+    // Three layers of different length make soft ends.
+    for (let i = 0; i < 3; i++) {
+      page.setLineDash(dashes.map((long, k) => Math.max(0.1, long + (k % 2 ? 1 : -1) * i * 9)));
+      page.lineDashOffset = (lost - flow * speed) % all - i * 4.5;
+      stroke(color, wide);
     }
   }
+  page.setLineDash([]);
+  page.lineCap = 'butt';
+  const total = points.length * step;
+  const every = 163;
+  for (let k = Math.floor(-flow / every); ; k++) {
+    const own = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1;
+    const s = (k + own * 0.7) * every + flow;
+    if (k * every + flow > total) break;
+    const p = points[Math.floor(s / step)];
+    if (!p || s < width || s > total - width || !seen(p)) continue;
+    const off = (own - 0.35) * 0.3 * width, r = width * (0.05 + ((own * 7) % 1) * 0.075);
+    const x = p[0] - p[3] * off, y = p[1] + p[2] * off;
+    page.beginPath();
+    page.arc(x, y, r, 0, 7);
+    page.fillStyle = '#e8788480';
+    page.fill();
+    page.strokeStyle = '#3a030c';
+    page.lineWidth = r * 0.45;
+    page.stroke();
+    page.beginPath();
+    page.arc(x - r * 0.3, y - r * 0.35, r * 0.34, 0, 7);
+    page.fillStyle = '#fff';
+    page.fill();
+  }
+  line(0);
   // Light on the round wall
   line(0.31 * width);
   stroke('#ffffffd0', 0.1);

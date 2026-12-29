@@ -1,9 +1,8 @@
-"""Shared parts of the 3D models: light, camera, materials, blood cells and rendering.
+"""Shared parts of the 3D models: light, camera, materials and rendering.
 A smaller copy of the kit that also draws the models on the website of BloodRunner."""
 
 import math
 import os
-import random
 import sys
 
 import bpy
@@ -137,59 +136,6 @@ def material(name, color="#808080", roughness=0.5, metallic=0.0, **inputs):
         p.inputs[key].default_value = linear(value) if isinstance(value, str) else value
     return m
 
-def blood_cell_material(name="cell", size=1.0, detail=True):
-    """Light goes into the cell, is scattered and comes out red. The membrane is matte and grainy,
-    with a thin wet film on top. detail=False is faster and enough for cells of a few pixels."""
-    m = bpy.data.materials.get(name)
-    if m:
-        return m
-    m = material(
-        name, "#b80a20", 0.46,
-        subsurface_weight=1.0, subsurface_radius=(1.0, 0.11, 0.08), subsurface_scale=0.3 * size,
-        coat_weight=0.28, coat_roughness=0.2, coat_ior=1.36, specular_ior_level=0.35,
-        sheen_weight=0.25, sheen_roughness=0.35, sheen_tint="#ff6a6a",
-    )
-    if not detail:
-        return m
-    tree, p = m.node_tree, m.node_tree.nodes["Principled BSDF"]
-    new, link = tree.nodes.new, tree.links.new
-    where = new("ShaderNodeTexCoord")
-    # The middle is thin and lets less color through, and every cell has its own shade.
-    length = new("ShaderNodeVectorMath")
-    length.operation = "LENGTH"
-    link(where.outputs["Object"], length.inputs[0])
-    ramp = new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = linear("#7d0415")
-    ramp.color_ramp.elements[0].position = 0.1
-    ramp.color_ramp.elements[1].color = linear("#cf1029")
-    ramp.color_ramp.elements[1].position = 0.85
-    link(length.outputs["Value"], ramp.inputs["Fac"])
-    own = new("ShaderNodeObjectInfo")
-    shade = new("ShaderNodeHueSaturation")
-    link(ramp.outputs["Color"], shade.inputs["Color"])
-    spread = new("ShaderNodeMapRange")
-    spread.inputs["To Min"].default_value = 0.72
-    spread.inputs["To Max"].default_value = 1.12
-    link(own.outputs["Random"], spread.inputs["Value"])
-    link(spread.outputs["Result"], shade.inputs["Value"])
-    link(shade.outputs["Color"], p.inputs["Base Color"])
-    # Large dents, then fine grain.
-    previous = None
-    for scale, strength, distance, octaves in ((2.6, 0.35, 0.12, 2), (26, 0.3, 0.012, 6)):
-        noise = new("ShaderNodeTexNoise")
-        noise.inputs["Scale"].default_value = scale
-        noise.inputs["Detail"].default_value = octaves
-        bump = new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value = strength
-        bump.inputs["Distance"].default_value = distance * size
-        link(where.outputs["Object"], noise.inputs["Vector"])
-        link(noise.outputs["Fac"], bump.inputs["Height"])
-        if previous:
-            link(previous.outputs["Normal"], bump.inputs["Normal"])
-        previous = bump
-    link(previous.outputs["Normal"], p.inputs["Normal"])
-    return m
-
 def add(mesh_or_curve, name="part", mat=None, parent=None, matrix=None):
     obj = bpy.data.objects.new(name, mesh_or_curve)
     bpy.context.collection.objects.link(obj)
@@ -227,41 +173,6 @@ def cylinder(radius, depth, position=(0, 0, 0), mat=None, bevel=0.01, sides=64, 
         b.limit_method = "ANGLE"
         b.harden_normals = True
     return obj
-
-def cell_height(r):
-    """Half the thickness of a red blood cell at the distance r from its middle (0 to 1).
-    The numbers are the average shape that Evans and Fung measured in 1972."""
-    return 0.5 * math.sqrt(max(0.0, 1 - r * r)) * (0.207 + 2.003 * r * r - 1.123 * r**4) / 1.0
-
-def cell_mesh(rings=18, sides=40, wobble=0.0, seed=1, name="cell"):
-    """A red blood cell with radius 1 that lies flat. wobble makes it slightly uneven."""
-    rnd = random.Random(seed)
-    waves = [(rnd.randint(2, 4), rnd.uniform(0, 6.28), rnd.uniform(0.4, 1.0)) for _ in range(3)]
-    radii = [math.sin(math.pi / 2 * i / rings) for i in range(1, rings + 1)]
-    vertices, faces = [(0, 0, cell_height(0))], []
-
-    def ring(r, side):
-        for j in range(sides):
-            a = 2 * math.pi * j / sides
-            w = 1 + wobble * r * sum(h * math.sin(n * a + p) for n, p, h in waves)
-            lift = wobble * 0.7 * r * math.sin(2 * a + waves[0][1])
-            vertices.append((r * w * math.cos(a), r * w * math.sin(a), side * cell_height(r) + lift))
-
-    for r in radii:
-        ring(r, 1)
-    for r in reversed(radii[:-1]):
-        ring(r, -1)
-    vertices.append((0, 0, -cell_height(0)))
-    total = 2 * rings - 1
-    for j in range(sides):
-        k = (j + 1) % sides
-        faces.append((0, 1 + j, 1 + k))
-        for i in range(total - 1):
-            a, b = 1 + i * sides, 1 + (i + 1) * sides
-            faces.append((a + j, b + j, b + k, a + k))
-        last = 1 + (total - 1) * sides
-        faces.append((last + j, len(vertices) - 1, last + k))
-    return mesh(name, vertices, faces)
 
 def argument(name, default):
     """--name value after the script name"""
