@@ -1,5 +1,6 @@
 """Models a blood bag: two foils that are welded at the edge and filled, as a cloth simulation.
-Saves what the page needs to draw it live: how thick it is, how it reflects light and how light falls on it.
+Saves what the page needs to draw it live: how thick it is, how it reflects light, how light falls on it,
+and where each place of the foil was when it still lay flat, so that a label can bend with it.
 See README.md in this folder."""
 import math, os, sys, random
 import bpy, numpy as np
@@ -84,6 +85,8 @@ for k in range(1, FRAMES + 1): scene.frame_set(k)
 dep = bpy.context.evaluated_depsgraph_get()
 done = bpy.data.meshes.new_from_object(bag.evaluated_get(dep)); bag.modifiers.clear(); bag.data = done
 P = np.array([v.co for v in done.vertices]); print("size", P.min(0), P.max(0))
+flat = done.attributes.new("flat", "FLOAT_VECTOR", "POINT")
+flat.data.foreach_set("vector", np.stack([V[:, 0], np.zeros(len(V)), V[:, 2]], 1).astype(np.float32).ravel())
 soft = bag.modifiers.new("soft", "SMOOTH"); soft.factor = 0.5; soft.iterations = argument("soft", 6)
 for x in (-0.3, 0.3, 0): near = P[np.abs(P[:, 0] - x) < 0.05]; print("lower end at", x, near[:, 2].min())
 sub = bag.modifiers.new("smooth", "SUBSURF"); sub.levels = sub.render_levels = 2
@@ -111,6 +114,12 @@ def light(where, size, size_y, power, aim=(0, 0, 0)):
 def thick(t):
     g = t.nodes.new("ShaderNodeNewGeometry"); sp = t.nodes.new("ShaderNodeSeparateXYZ"); mul = t.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = -1.6
     e = t.nodes.new("ShaderNodeEmission"); t.links.new(g.outputs["Position"], sp.inputs[0]); t.links.new(sp.outputs["Y"], mul.inputs[0]); t.links.new(mul.outputs[0], e.inputs["Color"]); return e.outputs[0]
+REACH = 0.25  # The farthest that a place of the foil moves, see WARP in paint.js
+def moved(t):
+    a = t.nodes.new("ShaderNodeAttribute"); a.attribute_name = "flat"; g = t.nodes.new("ShaderNodeNewGeometry")
+    d = t.nodes.new("ShaderNodeVectorMath"); d.operation = "SUBTRACT"; t.links.new(a.outputs["Vector"], d.inputs[0]); t.links.new(g.outputs["Position"], d.inputs[1])
+    m = t.nodes.new("ShaderNodeVectorMath"); m.operation = "MULTIPLY_ADD"; m.inputs[1].default_value = (0.5 / REACH,) * 3; m.inputs[2].default_value = (0.5,) * 3
+    e = t.nodes.new("ShaderNodeEmission"); t.links.new(d.outputs[0], m.inputs[0]); t.links.new(m.outputs[0], e.inputs["Color"]); return e.outputs[0]
 def gloss(t):
     g = t.nodes.new("ShaderNodeBsdfGlossy"); g.inputs["Roughness"].default_value = 0.16 if KIND == "full" else 0.2
     n = t.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 90; n.inputs["Detail"].default_value = 3
@@ -121,6 +130,8 @@ def clay(t):
     d = t.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs["Color"].default_value = (0.8, 0.8, 0.8, 1); return d.outputs[0]
 scene.cycles.samples = 16; sky.inputs["Strength"].default_value = 0
 use(thick); shoot("thick")
+scene.cycles.use_denoising = False; scene.render.image_settings.color_depth = "16"; use(moved); shoot("moved")
+scene.cycles.use_denoising = True; scene.render.image_settings.color_depth = "8"
 scene.cycles.samples = SAMPLES
 use(gloss)
 for name, dx in (("shine-a", -0.55), ("shine-b", 0.55)):
