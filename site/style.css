@@ -48,8 +48,10 @@ nav a:hover, .brand:hover { text-decoration: underline; }
 /* The steel rail runs across the whole window, and the bags hang from it. */
 .plasma { position: relative; overflow-x: clip; }
 .plasma::before { content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: 0.8rem; background: var(--steel); box-shadow: 0 0.5rem 0.6rem -0.2rem #7a4a1055; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); gap: 3.5rem; min-height: min(calc(100svh - 4.5rem), 48rem); }
-.hero-text { position: relative; z-index: 1; container-type: inline-size; align-self: center; padding-block: 3.5rem 2rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); --gap: 3.5rem; gap: var(--gap); min-height: min(calc(100svh - 4.5rem), 48rem); }
+/* The text is on a card of the same paper as the labels. The bags pass behind it. */
+.hero-text { position: relative; z-index: 4; container-type: inline-size; align-self: center; margin-block: 2.5rem 2rem; padding: clamp(1.5rem, 2.6vw, 2.5rem); border-radius: 1.25rem; background: linear-gradient(100deg, #f1e9da, var(--paper) 18% 80%, #efe5d3); box-shadow: 0 1px 2px #2a060d40, 0 1.75rem 3rem -1.2rem #7a3a10a0; }
+.hero-text .actions { margin-bottom: 0; }
 /* Every line is as wide as the column. The width of the letters makes up the difference. */
 h1 { margin: 0 0 1.75rem; font-size: 23.4cqi; line-height: 0.86; letter-spacing: 0; white-space: nowrap; }
 h1 span { display: block; }
@@ -87,10 +89,12 @@ h1 span { display: block; }
 .label .code { display: block; width: 100%; height: 2.45em; }
 .foot { display: grid; padding-top: 0.6em; border-top: 2px solid var(--vein); font-size: 0.87em; }
 .small .label { left: 13%; right: 13%; top: calc(var(--drop) + var(--w) * 0.5); padding: 0.85em 0.8em; font-size: min(0.875rem, var(--w) * 0.095); gap: 0.35em; }
-.small .label strong { font-size: 1.54em; font-stretch: 100%; }
+.small .label strong { font-size: 1.5em; font-stretch: 75%; }
 
-/* More bags than fit: the rack can be pushed sideways. The padding leaves room for swinging. */
-.rack:has(> :nth-child(4)) { justify-content: flex-start; align-self: start; margin: -0.7rem calc((min(100vw - 2.5rem, 74rem) - 100vw) / 2) 0 -3rem; padding: 0.7rem 2.5rem 6rem 3rem; overflow: auto hidden; scrollbar-color: var(--vein) #0000; scrollbar-width: thin; }
+/* More bags than fit: the rack can be pushed sideways, and the bags pass behind the text to the edge of the window.
+   --before is the way from that edge to the column of the rack, 78.125% being the column of the text (1 / 1.28).
+   The padding at the bottom leaves room for swinging. */
+.rack:has(> :nth-child(4)) { --edge: calc((100vw - min(100vw - 2.5rem, 74rem)) / 2); --before: calc(var(--edge) + 78.125% + var(--gap)); justify-content: flex-start; align-self: start; margin: -0.7rem calc(-1 * var(--edge)) 0 calc(-1 * var(--before)); padding: 0.7rem 2.5rem 6rem var(--before); scroll-padding-left: 50%; overflow: auto hidden; scrollbar-color: var(--vein) #0000; scrollbar-width: thin; }
 
 /* The tube from the first bag to the blood below, its surface and the tubes between the steps. rack.js draws them. */
 .tube, .pool, .loops { position: absolute; left: 0; top: 0; pointer-events: none; }
@@ -99,8 +103,12 @@ h1 span { display: block; }
 .app-text { container-type: inline-size; }
 h2 { margin: 0 0 1.25rem; font-size: clamp(min(1.9rem, 11vw), 3.7vw, 3.1rem); font-stretch: 88%; line-height: 1; text-wrap: balance; overflow-wrap: anywhere; }
 .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); align-items: center; gap: 3.5rem; padding-block: clamp(3rem, 7vw, 6rem) clamp(4.5rem, 9vw, 7.5rem); }
-.app img { display: block; width: 100%; height: auto; border-radius: 0.6rem; box-shadow: 0 2rem 3rem -1.2rem #7a3a10a0; }
-.app dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.5rem 1.25rem; margin: 1.5rem 0 0; }
+.plans { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: 6rem; }
+.plans ul { margin: 1.5rem 0; padding: 0; list-style: none; }
+.plans li { padding-block: 0.8rem; border-top: 1px solid #2a060d40; }
+.plans li a { font: 800 1.35rem/1.2 var(--display); font-stretch: 90%; margin-right: 0.6rem; }
+.plans li p { margin: 0.25rem 0 0; }
+.state { display: inline-block; font-size: 0.875rem; font-weight: 650; }
 dt { font-weight: 700; }
 dd { margin: 0; overflow-wrap: anywhere; }
 
@@ -154,6 +162,8 @@ footer { padding-block: 2rem 1.5rem; background: var(--vein); color: #fff; }
 
 @media (max-width: 68rem) {
   .hero, .app { gap: 2.5rem; }
+  .hero { --gap: 2.5rem; }
+  .plans { column-gap: 5rem; }
   .bag { --w: 14.5rem; }
   .label strong { font-size: 1.47em; }
   .label { top: calc(var(--drop) + var(--w) * 0.5); padding-block: 0.75em; }
@@ -170,10 +180,11 @@ footer { padding-block: 2rem 1.5rem; background: var(--vein); color: #fff; }
 }
 @media (max-width: 52rem) {
   .hero, .app, .ways, .doors, .rules { grid-template-columns: minmax(0, 1fr); }
+  .plans { row-gap: 1.5rem; }
   .hero { min-height: 0; gap: 0; }
-  .hero-text { padding-block: 2.25rem 1rem; }
+  .hero-text { margin-block: 0 1rem; }
   /* The bags come first, right below the rail. They can be pushed sideways. */
-  .rack, .rack:has(> :nth-child(4)) { order: -1; gap: 1.1rem; margin: -0.7rem -1.25rem 0; padding: 0.7rem 1.25rem 4.5rem; overflow: auto hidden; scrollbar-width: none; }
+  .rack, .rack:has(> :nth-child(4)) { order: -1; gap: 1.1rem; margin: -0.7rem -1.25rem 0; padding: 0.7rem 1.25rem 4.5rem; scroll-padding-left: 0; overflow: auto hidden; scrollbar-width: none; }
   .bag { --drop: 2.7rem; --w: min(13.5rem, 62vw); }
   .bag.small { --drop: 2.9rem; --w: min(9.5rem, 44vw); }
   .label { left: 11%; right: 11%; top: calc(var(--drop) + var(--w) * 0.5); gap: 0.4em; padding: 0.7em 0.75em; }
@@ -184,8 +195,7 @@ footer { padding-block: 2rem 1.5rem; background: var(--vein); color: #fff; }
   nav { gap: 0 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media (forced-colors: active) { .drawn .label { background: Canvas; } .btn, .label { border: 2px solid; } .tube, .pool, .loops { display: none; } }
-@media print { .bag::after, .tip, .line::before { display: none; } .line { overflow: visible; } .steps { flex-wrap: wrap; width: auto; } .example pre, .example pre * { background: none; color: #000; } .example pre { white-space: pre-wrap; } .tube, .pool, .loops, .pause, .surface, .plasma::before, .skip { display: none; } .deep, footer { background: none; color: #000; } .btn, .deep .btn { background: none; border-color: #000; color: #000; } }
-@container (max-width: 17rem) { .app dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .app dd { margin-bottom: 0.75rem; } }
+@media (forced-colors: active) { .drawn .label { background: Canvas; } .hero-text { border: 2px solid; background: Canvas; } .btn, .label { border: 2px solid; } .tube, .pool, .loops { display: none; } }
+@media print { .bag::after, .tip, .line::before { display: none; } .line { overflow: visible; } .steps { flex-wrap: wrap; width: auto; } .example pre, .example pre * { background: none; color: #000; } .example pre { white-space: pre-wrap; } .tube, .pool, .loops, .pause, .surface, .plasma::before, .skip { display: none; } .deep, footer, .hero-text { background: none; color: #000; box-shadow: none; } .btn, .deep .btn { background: none; border-color: #000; color: #000; } }
 .lost { display: grid; align-content: center; justify-items: start; min-height: 100svh; }
 .lost h1 { font-size: clamp(2.4rem, 9vw, 6rem); white-space: normal; }
