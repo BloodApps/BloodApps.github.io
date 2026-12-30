@@ -33,6 +33,13 @@ Copy the first `<li class="bag">` in `site/index.html` and change the link and t
 
 The page loads nothing from other hosts and does not track anyone. Please keep it that way.
 
+## Issues and labels
+
+Most labels are the same in every BloodApps repository. The original list is in [.github/labels.yml](.github/labels.yml), and every repository has its own copy with its `area:` labels. To change a shared label, change it in every repository: in the file and on GitHub.
+
+- Labels say what an issue is and whether it can start. `status: blocked` means that it waits for something named in the issue. `status: ready` means that anyone may work on it.
+- Milestones group the issues of one repository. An open issue without a milestone is not scheduled yet.
+
 ## License
 
 [MIT](LICENSE). The fonts are under the SIL Open Font License, see [site/fonts](site/fonts/README.md).
