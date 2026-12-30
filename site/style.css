@@ -25,6 +25,9 @@ main { position: relative; }
 main:focus { outline: 0; }
 h1, h2 { font-family: var(--display); font-weight: 800; }
 p { max-width: 62ch; margin: 0 0 1rem; text-wrap: pretty; }
+.doc { padding-block: 2rem 4rem; }
+.doc h1 { font-size: clamp(2.4rem, 8vw, 4rem); white-space: normal; }
+.doc h2 { margin: 2rem 0 0.5rem; font-size: 1.5rem; }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; padding: 0.6rem 1rem; background: var(--vein); color: #fff; }
 .skip:focus { top: 1rem; }
 .pause { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--vein); color: #fff; cursor: pointer; }
