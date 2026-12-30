@@ -1,0 +1,23 @@
+# Stops a pull request that would break the website: every push to main publishes it.
+# What is checked: .github/check_site.py. No path filters, so that the check can be required for every pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    name: website
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Python and Node.js are part of the runner.
+      - run: python3 .github/check_site.py
