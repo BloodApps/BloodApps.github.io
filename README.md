@@ -5,7 +5,11 @@ The website of [BloodApps](https://github.com/BloodApps), an open source organiz
 - [Ask to join](https://github.com/BloodApps/BloodApps.github.io/issues/new?template=join.yml)
 - [Suggest an app](https://github.com/BloodApps/BloodApps.github.io/issues/new?template=app-idea.yml)
 
+**[Guidelines for every app](GUIDELINES.md)**: names, descriptions, commits, security, and no private data in a repository.
+
 ## Change the page
+
+Once after cloning, install the hooks that keep private data out: `sh .githooks/install.sh`.
 
 The page is in `site/`: plain HTML, CSS and some scripts. There is no build step. To see it, start a web server in that folder, for example `python3 -m http.server`.
 
@@ -29,6 +33,7 @@ Copy the first `<li class="bag">` in `site/index.html` and change the link and t
 | `site/blood.js` | The blood between this page and the one of BloodRunner. The same file is in the other repository, so change both |
 | `logo/draw.py` | Draws the logo, a drop made of four app tiles, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
 | `site/_headers` | Keeps Cloudflare from adding its analytics script to the page |
+| `.githooks/`, `.github/workflows/private-data.yml` | The check for private data and for commit messages. This is the original, every app has a copy, so change them all |
 | `site/img/bags.webp`, `moved.webp`, `ports.webp`, `hook.webp`, `tip.webp` | Pictures of the 3D models in [`models/`](models/README.md) |
 
 The page loads nothing from other hosts and does not track anyone. Please keep it that way.

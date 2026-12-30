@@ -5,7 +5,13 @@ labels: ["app idea"]
 body:
   - type: markdown
     attributes:
-      value: All BloodApps apps are to be written in the programming language [Blood](https://blood-lang.org/). You need not know it to suggest one.
+      value: All BloodApps apps are to be written in the programming language [Blood](https://blood-lang.org/). You need not know it to suggest one. The [guidelines](https://github.com/BloodApps/BloodApps.github.io/blob/main/GUIDELINES.md) hold for every app. This form is public, so please do not write anything private in it.
+  - type: input
+    id: name
+    attributes:
+      label: What could the app be called?
+      description: The name of every app starts with Blood, as in BloodRunner. Leave it empty if you have no idea yet.
+      placeholder: BloodAppname
   - type: textarea
     id: problem
     attributes:
@@ -36,5 +42,5 @@ body:
       label: Your part
       options:
         - label: I would like to help build it.
-        - label: I agree that the app will be open source.
+        - label: I agree that the app will be open source and follow the guidelines.
           required: true
