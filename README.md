@@ -13,6 +13,8 @@ Once after cloning, install the hooks that keep private data out: `sh .githooks/
 
 The page is in `site/`: plain HTML, CSS and some scripts. There is no build step. To see it, start a web server in that folder, for example `python3 -m http.server`.
 
+GitHub Actions checks every pull request and `main`: that no link or file reference in `site/` points to nothing, that every script parses and that `wrangler.jsonc` is valid. To check the same on your computer, run `python3 .github/check_site.py`. It needs Python and Node.js, and no packages.
+
 Every push to `main` that changes `site/` publishes the page. Cloudflare does that for https://bloodapps.org/, as described in `wrangler.jsonc`, and GitHub Pages for https://bloodapps.github.io/. Do not set a custom domain at GitHub: it would move BloodRunner's page to another address.
 
 ### Add an app
@@ -33,6 +35,7 @@ Copy the first `<li class="bag">` in `site/index.html` and change the link and t
 | `site/blood.js` | The blood between this page and the one of BloodRunner. The same file is in the other repository, so change both |
 | `logo/draw.py` | Draws the logo, a drop made of four app tiles, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
 | `site/_headers` | Keeps Cloudflare from adding its analytics script to the page |
+| `.github/check_site.py`, `.github/workflows/ci.yml` | The check that keeps a broken website out of `main` |
 | `.githooks/`, `.github/workflows/private-data.yml` | The check for private data and for commit messages. This is the original, every app has a copy, so change them all |
 | `site/img/bags.webp`, `moved.webp`, `ports.webp`, `hook.webp`, `tip.webp` | Pictures of the 3D models in [`models/`](models/README.md) |
 
