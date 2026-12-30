@@ -1,6 +1,7 @@
 name: Suggest an app
 description: An idea for the next app, or one that you have already started
 title: "App: "
+type: Idea
 labels: ["app idea"]
 body:
   - type: markdown

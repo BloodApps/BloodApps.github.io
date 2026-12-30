@@ -43,13 +43,17 @@ The page loads nothing from other hosts and does not track anyone. Please keep i
 
 ## Project, issues and labels
 
-All open issues of the BloodApps repositories are in [one project](https://github.com/orgs/BloodApps/projects/1), with one view per app. "Next up" shows what can start now. The status there says where the work is: Todo, In Progress or Done. Setting an issue to Done closes it.
+All open issues of the BloodApps repositories are in [one project](https://github.com/orgs/BloodApps/projects/1), with one view per app. Every app also has a project of its own. "Next up" shows what can start now.
+
+The status is the one of the issue itself: Backlog, Todo, In progress, In review or Done. Setting an issue to Done closes it.
 
 New issues do not get into the project by themselves yet, so add them by hand.
 
 Most labels are the same in every BloodApps repository. The original list is in [.github/labels.yml](.github/labels.yml), and every repository has its own copy with its `area:` labels. To change a shared label, change it in every repository: in the file and on GitHub.
 
-- Labels say what an issue is and whether it can start. `status: blocked` means that it waits for something named in the issue. `status: ready` means that anyone may work on it.
+- The type says what an issue is: Epic, Story, Task, Bug, Subtask or Idea. Stories and tasks belong to an epic, and subtasks to a story, task or bug.
+- Todo means that anyone may work on it. Backlog means that it is not ready yet. What it waits for is under "Relationships".
+- Labels only name the area and similar topics. Priority and status are no labels.
 - Milestones group the issues of one repository. An open issue without a milestone is not scheduled yet.
 
 ## License
