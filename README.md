@@ -33,7 +33,11 @@ Copy the first `<li class="bag">` in `site/index.html` and change the link and t
 
 The page loads nothing from other hosts and does not track anyone. Please keep it that way.
 
-## Issues and labels
+## Project, issues and labels
+
+All open issues of the BloodApps repositories are in [one project](https://github.com/orgs/BloodApps/projects/1), with one view per app. "Next up" shows what can start now. The status there says where the work is: Todo, In Progress or Done. Setting an issue to Done closes it.
+
+New issues do not get into the project by themselves yet, so add them by hand.
 
 Most labels are the same in every BloodApps repository. The original list is in [.github/labels.yml](.github/labels.yml), and every repository has its own copy with its `area:` labels. To change a shared label, change it in every repository: in the file and on GitHub.
 
