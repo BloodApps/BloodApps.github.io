@@ -3,7 +3,7 @@
 
 It fails when
   - a link or file reference in site/ points to nothing,
-  - a script in site/ does not parse,
+  - a script in site/ does not parse, or a tag around it is broken,
   - wrangler.jsonc is not valid.
 
 Run it with: python3 .github/check_site.py
@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -40,10 +41,19 @@ JS_TOKEN = re.compile(
     r'''|(?P<regex>(?:(?<=[(=:,;!&|?{}\[+*<>~^%-])|(?<=[(=:,;!&|?{}\[+*<>~^%-] )|(?<=return )|(?<![^\n]))'''
     r'''/(?![/*])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\[\n])+/)''', re.S)
 # A string right after one of these names a module, whatever it ends with.
-JS_IMPORT = re.compile(r'(?:\bfrom|\bimport|\bimport\s*\()\s*$')
-# Any other string counts as a file when all of it is a path with one of these endings.
+JS_IMPORT = re.compile(r'(?<![.\w$])(?:from|import|import\s*\()\s*$')
+# A string right after one of these is an address, whatever it ends with.
+JS_ADDRESS = re.compile(r'(?:(?<![\w$])(?P<call>fetch|new\s+URL|new\s+Worker)\s*\(|\.(?:src|href)\s*=)\s*$')
+# Where the browser looks for a module: a path that starts like this, or a whole address.
+JS_SPECIFIER = re.compile(r'\.{0,2}/|[a-zA-Z][\w+.-]*:')
+# Any other string counts as a file when it has a "/" and is a path with one of these endings. Without the "/" it
+# is too often something else, such as 'Node.js' or the name of a download.
 JS_FILE = re.compile(r'[\w./%-]*[\w%-]\.(?:avif|css|gif|html|ico|jpe?g|js|json|mjs|mp3|mp4|png|svg|wasm|webm|webp|woff2?)'
                      r'(?:[?#][^\s]*)?')
+
+# What <script type="..."> may say. JSON types are also all that end in +json.
+JS_TYPES = {'', 'text/javascript', 'application/javascript', 'text/ecmascript', 'application/ecmascript'}
+DATA_TYPES = {'application/json', 'importmap'}
 
 problems = []
 checked = {'references': 0, 'scripts': 0}
@@ -74,13 +84,14 @@ def target_of(ref, base):
 def check_ref(ref, base, where):
     try:
         target = target_of(ref, base)
-    except ValueError:
+        if target is None:
+            return
+        found = target.is_file()
+    except (OSError, ValueError):
         report(where, f'"{ref}" is not a valid address')
         return
-    if target is None:
-        return
     checked['references'] += 1
-    if not target.is_file():
+    if not found:
         report(where, f'"{ref}" points to nothing')
 
 
@@ -93,20 +104,37 @@ def check_css(text, base, where):
             check_ref(ref, base, where)
 
 
-def check_js_refs(source, base, where):
+def check_js_refs(source, script, page, where):
+    """Imports and paths are meant from the script, what the browser loads for it from the page."""
+    # The same text with blanks for comments, to see what stands before a string.
+    code = JS_TOKEN.sub(lambda m: ' ' * len(m[0]) if m.lastgroup == 'comment' else m[0], source)
     for match in JS_TOKEN.finditer(source):
         if match.lastgroup != 'string':
             continue
         value = match.group()[1:-1]
-        before = source[max(0, match.start() - 20):match.start()]
-        if '${' in value:
+        before = code[max(0, match.start() - 40):match.start()].rstrip()
+        after = code[match.end():match.end() + 40].lstrip()
+        if '${' in value or before.endswith('+') or after.startswith('+'):
             continue  # put together at run time
-        if JS_IMPORT.search(before) and value.startswith(('.', '/', 'https:')):
+        address = JS_ADDRESS.search(before)
+        if JS_IMPORT.search(before):
+            if JS_SPECIFIER.match(value):
+                check_ref(value, script, where)
+            else:
+                report(where, f'import "{value}" must start with "./", "../" or "/"')
+        elif address:
+            base = page
+            if (address['call'] or '').endswith('URL') and after.startswith(','):
+                second = after[1:].lstrip()
+                if second.startswith('import.meta.url'):
+                    base = script
+                elif not second.startswith(('location', 'window.location', 'document.')):
+                    continue  # against an address that is only known at run time
             check_ref(value, base, where)
-        elif JS_FILE.fullmatch(value):
-            check_ref(value, base, where)
+        elif '/' in value and JS_FILE.fullmatch(value):
+            check_ref(value, script, where)
         else:
-            check_css(value, base, where)
+            check_css(value, script, where)
 
 
 def check_syntax(source, module, where):
@@ -139,11 +167,22 @@ class Page(HTMLParser):
         self.styles = []    # (line, source)
         self.loaded = []    # (file, is a module) of <script src>
         self.ids = set()
-        self.open = None    # the <script> or <style> being read
+        self.tags = Counter()  # opened and not yet closed
+        self.open = None    # the <script> or <style> being read: (tag, line, how to read it)
+
+    def report(self, message, line=None):
+        report(f'{name_of(self.path)}:{line or self.getpos()[0]}', message)
+
+    def handle_startendtag(self, tag, attrs):
+        # The browser ignores the "/" and takes everything that follows as the script.
+        if tag == 'script':
+            self.report('<script /> does not close the script, write <script></script>')
+        super().handle_startendtag(tag, attrs)
 
     def handle_starttag(self, tag, attrs):
         line = self.getpos()[0]
         attrs = {key: value or '' for key, value in attrs}
+        self.tags[tag] += 1
         self.ids.update(attrs[key] for key in (('id', 'name') if tag == 'a' else ('id',)) if key in attrs)
         for key in ('href', 'xlink:href', 'src', 'poster', 'data'):
             if key == 'data' and tag != 'object':
@@ -159,34 +198,54 @@ class Page(HTMLParser):
         if tag == 'meta':
             key = attrs.get('property') or attrs.get('name') or ''
             content = attrs.get('content', '')
-            if key in ('og:image', 'og:url', 'twitter:image') or urlsplit(content).hostname in OWN_HOSTS:
+            try:
+                own = urlsplit(content).hostname in OWN_HOSTS
+            except ValueError:
+                own = True  # check_ref says what is wrong with it
+            if key in ('og:image', 'og:url', 'twitter:image') or own:
                 self.refs.append((line, content))
         if 'style' in attrs:
             self.styles.append((line, attrs['style']))
         if tag == 'style':
-            self.open = (tag, line, False)
+            self.open = (tag, line, 'style')
         if tag == 'script':
             kind = attrs.get('type', '').strip().lower()
-            module = kind == 'module'
-            if module or kind in ('', 'text/javascript', 'application/javascript'):
-                if 'src' in attrs:
+            script = 'module' if kind == 'module' else 'classic' if kind in JS_TYPES else None
+            if not script and kind not in DATA_TYPES and not kind.endswith('+json'):
+                self.report(f'unknown <script type="{kind}">')
+            if 'src' in attrs:
+                try:
                     target = target_of(attrs['src'], self.path)
-                    if target:
-                        self.loaded.append((target, module))
-                else:
-                    self.open = (tag, line, module)
+                except ValueError:
+                    target = None  # reported with the other references
+                if target and script:
+                    self.loaded.append((target, script == 'module'))
+                script = 'src'
+            self.open = (tag, line, script)
 
     def handle_data(self, data):
-        if self.open:
-            tag, line, module = self.open
-            if tag == 'script':
-                self.scripts.append((line, data, module))
-            else:
-                self.styles.append((line, data))
+        if not self.open:
+            return
+        tag, line, kind = self.open
+        if kind == 'style':
+            self.styles.append((line, data))
+        elif kind in ('classic', 'module'):
+            self.scripts.append((line, data, kind == 'module'))
+        elif kind == 'src' and data.strip():
+            self.report('the browser ignores what stands inside a <script src>', line)
 
     def handle_endtag(self, tag):
         if self.open and tag == self.open[0]:
             self.open = None
+        if self.tags[tag]:
+            self.tags[tag] -= 1
+        else:
+            self.report(f'</{tag}> closes nothing')
+
+    def close(self):
+        super().close()
+        if self.open:
+            self.report(f'<{self.open[0]}> is never closed', self.open[1])
 
 
 def check_site():
@@ -206,10 +265,14 @@ def check_site():
         for line, source, module in page.scripts:
             where = f'{name_of(path)}:{line} (inline script)'
             check_syntax(source, module, where)
-            check_js_refs(source, path, where)
+            check_js_refs(source, path, path, where)
         for line, ref in page.anchors:
-            target = target_of(ref, path)
-            anchor = unquote(ref.split('#', 1)[1])
+            try:
+                target = target_of(ref, path)
+            except ValueError:
+                continue  # reported with the other references
+            # What follows ":~:" marks words on the page, and is no id.
+            anchor = unquote(ref.split('#', 1)[1].split(':~:')[0])
             # "#" and "#top" always mean the top of the page.
             if target in pages and anchor not in ('', 'top') and anchor not in pages[target].ids:
                 report(f'{name_of(path)}:{line}', f'"{ref}": no element has the id "{anchor}"')
@@ -228,7 +291,7 @@ def check_site():
                 check_syntax(source, False, name_of(path))
             if path not in classic or path in modules:
                 check_syntax(source, True, name_of(path))
-            check_js_refs(source, path, name_of(path))
+            check_js_refs(source, path, SITE / 'index.html', name_of(path))
 
     # A check that finds nothing to look at has not passed.
     for count, what in ((len(pages), 'HTML pages'), (scripts, 'script files'), (checked['references'], 'references')):
@@ -274,8 +337,10 @@ def check_wrangler():
     directory = assets.get('directory') if isinstance(assets, dict) else None
     if not isinstance(directory, str) or not directory:
         report(path.name, '"assets.directory" is missing')
-    elif not (ROOT / directory).is_dir():
-        report(path.name, f'"assets.directory" is "{directory}", which is not a folder')
+    elif (ROOT / directory).resolve() != SITE or not SITE.is_dir():
+        report(path.name, f'"assets.directory" is "{directory}", but the website is in the folder site/')
+    elif assets.get('not_found_handling') == '404-page' and not (SITE / '404.html').is_file():
+        report(path.name, '"not_found_handling" is "404-page", but site/404.html is missing')
 
 
 def main():
