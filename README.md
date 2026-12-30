@@ -21,7 +21,7 @@ Every push to `main` that changes `site/` publishes the page. Cloudflare does th
 
 Every app and project stands in the list `#apps` of `site/index.html`, with a status. Keep it the same as the list in the [profile of the organization](https://github.com/BloodApps/.github/blob/main/profile/README.md).
 
-An app gets a bag on the rack once it has something to show: copy the first `<li class="bag">` in `site/index.html` and change the link and the text. `--fill` says how full the bag is, from 0 to 1. Three bags fit next to the title. With four or more, visitors can push the rack sideways.
+Every app also has a bag on the rack: copy a `<li class="bag small">` in `site/index.html` and change the link and the text. `--fill` says how full the bag is, from 0 to 1: the further the app, the fuller. Keep the empty bag last. Visitors can push the rack sideways.
 
 ### Files
 

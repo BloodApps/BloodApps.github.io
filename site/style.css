@@ -87,7 +87,7 @@ h1 span { display: block; }
 .label .code { display: block; width: 100%; height: 2.45em; }
 .foot { display: grid; padding-top: 0.6em; border-top: 2px solid var(--vein); font-size: 0.87em; }
 .small .label { left: 13%; right: 13%; top: calc(var(--drop) + var(--w) * 0.5); padding: 0.85em 0.8em; font-size: min(0.875rem, var(--w) * 0.095); gap: 0.35em; }
-.small .label strong { font-size: 1.54em; font-stretch: 100%; }
+.small .label strong { font-size: 1.5em; font-stretch: 75%; }
 
 /* More bags than fit: the rack can be pushed sideways. The padding leaves room for swinging. */
 .rack:has(> :nth-child(4)) { justify-content: flex-start; align-self: start; margin: -0.7rem calc((min(100vw - 2.5rem, 74rem) - 100vw) / 2) 0 -3rem; padding: 0.7rem 2.5rem 6rem 3rem; overflow: auto hidden; scrollbar-color: var(--vein) #0000; scrollbar-width: thin; }

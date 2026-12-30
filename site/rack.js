@@ -362,6 +362,8 @@ pool.addEventListener('webglcontextrestored', () => {
 const button = document.querySelector('.pause');
 const views = new Map([[rack, true], [plasma, true], [below.querySelector('.surface'), false], [pool, false], [line, false]]);
 const inView = (element) => views.get(element);
+/** A bag that has been pushed out of the window is not moved or drawn, so that more bags cost no more time. */
+const seen = (bag) => inView(bag.home) && views.get(bag.element) !== false;
 let ready = false; // The pictures are loaded.
 let paused = false;
 let running = 0;
@@ -382,14 +384,14 @@ function frame(now) {
   let waves = false;
   const parts = 4;
   for (let i = 0; i < parts; i++) {
-    for (const bag of bags) if (bag.moving && inView(bag.home)) moveBag(bag, passed / parts);
+    for (const bag of bags) if (bag.moving && seen(bag)) moveBag(bag, passed / parts);
     if (ready && inView(line)) ropesMove = moveRopes(passed / parts);
     waves = moveSurface(passed / parts);
   }
   const splashes = moveDrops(passed);
-  const swings = (home) => inView(home) && bags.some((bag) => bag.home === home && bag.moving);
+  const swings = (home) => bags.some((bag) => bag.home === home && bag.moving && seen(bag));
   const top = swings(rack), low = swings(line) || (ropesMove && inView(line));
-  for (const bag of bags) if (bag.moving && inView(bag.home)) showBag(bag);
+  for (const bag of bags) if (bag.moving && seen(bag)) showBag(bag);
   if (stale || top || (flows && inView(plasma))) showTube();
   if (low || (flows && inView(line))) showLoops();
   if (waves) showSurface();
@@ -490,6 +492,7 @@ const watch = new IntersectionObserver((entries) => {
   wake();
 });
 for (const element of views.keys()) watch.observe(element);
+for (const bag of bags) if (bag.home === rack) watch.observe(bag.element);
 
 rack.addEventListener('scroll', () => {
   measureTube();
