@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BloodApps: open source apps that anyone can work on</title>
-<meta name="description" content="BloodApps is an open source organization. BloodRunner is its first app. Anyone can help, become a member or suggest the next app.">
+<meta name="description" content="BloodApps is an open source organization. See which apps and projects are planned. Anyone can help, become a member or suggest the next app.">
 <meta name="theme-color" content="#f2cd78">
 <link rel="canonical" href="https://bloodapps.org/">
 <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BloodApps">
 <meta property="og:title" content="We build apps in the open">
-<meta property="og:description" content="BloodApps is an open source organization. BloodRunner is its first app, and anyone can join in.">
+<meta property="og:description" content="BloodApps is an open source organization. See which apps we are building and planning. Anyone can join in.">
 <meta property="og:url" content="https://bloodapps.org/">
 <meta property="og:image" content="https://bloodapps.org/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -56,8 +56,8 @@
     <section class="hero wrap" id="top">
       <div class="hero-text">
         <h1><span class="l1">We build </span><span class="l2">apps in the </span><span class="l3">open</span></h1>
-        <p>BloodApps is an open source organization. BloodRunner is our first app, and there is room for more. Anyone can help: with code, with a test on their own computer or with an idea for the next app.</p>
-        <p class="actions"><a class="btn" href="#join">Join in</a> <a class="btn ghost" href="#apps">See BloodRunner</a></p>
+        <p>BloodApps is an open source organization. BloodRunner is our first app, and more are planned. Anyone can help: with code, with a test on their own computer or with an idea for the next app.</p>
+        <p class="actions"><a class="btn" href="#join">Join in</a> <a class="btn ghost" href="#apps">See all apps</a></p>
       </div>
 
       <!--
@@ -84,19 +84,31 @@
       </ul>
     </section>
 
-    <section class="app wrap" id="apps">
+    <!-- Every app and project, with how far it is. The list in the profile of the organization says the same.
+         rack.js runs the tube of blood between the two columns. -->
+    <section class="app plans wrap" id="apps">
       <div class="app-text">
-        <h2>BloodRunner runs large AI models on the PC you have</h2>
-        <p>It runs models that are much larger than the memory of your graphics card. A card with 8 GB is enough, and the larger models also need 16 GB of RAM or more. You can chat, let the AI work with your files, make images, or connect other programs through a local API. No account, no cloud.</p>
-        <dl>
-          <dt>Status</dt><dd>In development. There is no release yet, so for now you build it from source.</dd>
-          <dt>Runs on</dt><dd>Windows, Linux and Macs with Apple Silicon</dd>
-          <dt>License</dt><dd>MIT</dd>
-          <dt>Origin</dt><dd>It grew out of <a href="https://github.com/LocalMaxxer/LocalMaxxer">LocalMaxxer</a> and is now an independent project.</dd>
-        </dl>
-        <p class="actions"><a class="btn" href="https://bloodrunner.bloodapps.org/">Visit the BloodRunner website</a> <a class="btn ghost" href="https://github.com/BloodApps/BloodRunner">Read the code</a></p>
+        <h2>What we are building</h2>
+        <p>Open source apps for your own computer. Some are being built, others are being planned.</p>
+        <ul>
+          <li><a href="https://bloodrunner.bloodapps.org/">BloodRunner</a> <span class="state">In development, no release yet</span><p>Runs large AI models on your own PC. A graphics card with 8 GB is enough.</p></li>
+          <li><a href="https://github.com/BloodApps/BloodTheme">BloodTheme</a> <span class="state">In development, no release yet</span><p>Shared themes for all BloodApps programs, as a Blood package.</p></li>
+          <li><a href="https://github.com/BloodApps/BloodDive">BloodDive</a> <span class="state">Planning, no code yet</span><p>A desktop assistant that answers aloud and operates your programs.</p></li>
+          <li><a href="https://github.com/BloodApps/BloodFlow">BloodFlow</a> <span class="state">Shared project</span><p>The working instructions for Claude Code that all BloodApps projects use.</p></li>
+        </ul>
       </div>
-      <img src="img/bloodrunner.webp" width="1920" height="1200" loading="lazy" alt="The chat window of BloodRunner">
+      <div class="app-more">
+        <h3>Ideas for later</h3>
+        <p>None of these exists yet. Say what you think before anyone starts.</p>
+        <ul>
+          <li><a href="https://github.com/BloodApps/BloodStudio/issues/1">BloodStudio</a> <span class="state">Idea</span><p>Guides you through planning and building your own app with AI.</p></li>
+          <li><a href="https://github.com/BloodApps/BloodApps.github.io/issues/27">BloodStore</a> <span class="state">Idea</span><p>An app store for checked apps.</p></li>
+          <li><a href="https://github.com/BloodApps/BloodApps.github.io/issues/35">BloodVM</a> <span class="state">Idea</span><p>Creates virtual machines for Windows, macOS, Linux and Android.</p></li>
+          <li><a href="https://github.com/BloodApps/BloodApps.github.io/issues/36">BloodMail</a> <span class="state">Idea</span><p>Receives and writes email.</p></li>
+          <li><a href="https://github.com/BloodApps/BloodApps.github.io/issues/37">BloodOffice</a> <span class="state">Idea</span><p>Documents, tables and slides.</p></li>
+        </ul>
+        <p>More ideas, such as shared packages and help with publishing, are collected in <a href="https://github.com/BloodApps/BloodApps.github.io/issues/29">one issue</a>.</p>
+      </div>
     </section>
 
     <section class="app blood wrap" id="blood">

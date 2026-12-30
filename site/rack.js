@@ -92,13 +92,13 @@ function setSize(canvas, left, top, width, height, scale = sharp) {
 function measureTube() {
   const area = plasma.getBoundingClientRect();
   const text = document.querySelector('.app-text').getBoundingClientRect();
-  const picture = document.querySelector('.app img').getBoundingClientRect();
+  const more = document.querySelector('.app-more').getBoundingClientRect();
   const [first] = bags;
   const hung = rack.getBoundingClientRect();
-  const wide = picture.left > text.right;
+  const wide = more.left > text.right;
   const width = wide ? 20 : 15;
-  // Between text and picture, or along the right edge of a narrow window
-  const x = wide ? (text.right + picture.left) / 2 : area.width - width * 0.62;
+  // Between the two columns, or along the right edge of a narrow window
+  const x = wide ? (text.right + more.left) / 2 : area.width - width * 0.62;
   const left = hung.left - rack.scrollLeft + first.element.offsetLeft;
   const top = hung.top - area.top + first.element.offsetTop;
   lane = { wide, width, x, left, top };
