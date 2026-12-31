@@ -51,11 +51,12 @@ The status is the one of the issue itself: Backlog, Todo, In progress, In review
 
 New issues do not get into the project by themselves yet, so add them by hand.
 
-Most labels are the same in every BloodApps repository. The original list is in [.github/labels.yml](.github/labels.yml), and every repository has its own copy with its `area:` labels. To change a shared label, change it in every repository: in the file and on GitHub.
+Most labels are the same in every BloodApps repository. The original list is in [.github/labels.yml](.github/labels.yml), and every repository has its own copy. To change a shared label, change it in every repository: in the file and on GitHub.
 
 - The type says what an issue is: Epic, Story, Task, Bug, Subtask or Idea. Stories and tasks belong to an epic, and subtasks to a story, task or bug.
 - Todo means that anyone may work on it. Backlog means that it is not ready yet. What it waits for is under "Relationships".
-- Labels only name the area and similar topics. Priority and status are no labels.
+- The field Area names the parts of a project that an issue touches, one or several.
+- Labels only name topics such as the platform or security. Area, priority and status are no labels.
 - Milestones group the issues of one repository. An open issue without a milestone is not scheduled yet.
 
 ## License
