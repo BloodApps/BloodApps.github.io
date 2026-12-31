@@ -28,6 +28,7 @@ The README also says which systems the app runs on, how far it is, and what it c
 
 - `README.md`, `LICENSE` (open source), `CONTRIBUTING.md`, `SECURITY.md` and `CHANGELOG.md`
 - the hooks in `.githooks/` and the workflow `private-data.yml`
+- [`AGENTS.md`](AGENTS.md), which leads every AI model and coding tool to the shared [way of working](https://github.com/BloodApps/BloodFlow). Copy it unchanged from this repository
 - code in [Blood](https://blood-lang.org/), or a plan for how it gets there
 
 [BloodRunner](https://github.com/BloodApps/BloodRunner) is a good example to copy from. The [Code of Conduct](https://github.com/BloodApps/BloodRunner/blob/main/CODE_OF_CONDUCT.md) applies everywhere.
