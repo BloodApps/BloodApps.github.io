@@ -107,7 +107,8 @@ h1 { font-size: 18.2cqi; line-height: 0.9; margin-bottom: 1.5rem; }
 .row:hover { background: var(--raised); }
 .row:is(:first-child, .first):hover { border-start-start-radius: var(--radius-l); border-start-end-radius: var(--radius-l); }
 .row:is(:last-child, .last):hover { border-end-start-radius: var(--radius-l); border-end-end-radius: var(--radius-l); }
-.row > a { font: 800 1.25rem/1.2 var(--display); font-stretch: 85%; text-decoration: none; }
+/* Archivo and not the font of the titles: there, S, O and C are hardly taller than the small letters, and BloodStore reads as Bloodstore. */
+.row > a { font: 850 1.1875rem/1.2 Archivo, system-ui, sans-serif; text-decoration: none; }
 .row > a::after { content: ""; position: absolute; inset: 0; }
 .row:hover > a { text-decoration: underline; text-decoration-thickness: 0.1em; }
 .row p { margin: 0; }
@@ -177,7 +178,7 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
   .b-hero { width: 230px; justify-self: center; }
   .b-apps, .b-how, .b-join { width: 92px; }
   .head { gap: 1rem; }
-  .row { padding: 1.1rem 1.15rem; }
+  .row { padding: 1.1rem 1.15rem; column-gap: 0.75rem; }
   .seg { display: flex; }
   .seg button { flex: 1; padding: 0 0.4rem; font-size: 0.9375rem; }
   .rules > div:nth-child(2) { border-top: 1px solid var(--line); }
@@ -189,6 +190,13 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
   .steps li:not(:last-child)::after { left: 18px; right: auto; top: 40px; bottom: 0; width: 4px; height: auto; }
   .b-footer { width: 84px; }
   footer { align-items: flex-start; gap: 1rem; }
+}
+
+/* On very narrow screens, a name and its status do not fit next to each other. */
+@media (max-width: 23rem) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row > div { grid-row: auto; }
+  .row .pill { justify-self: start; margin-top: 0.35rem; }
 }
 
 /* The pages with only text, and the one for a wrong address */
