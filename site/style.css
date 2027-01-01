@@ -148,11 +148,19 @@ h1 { font-size: 18.2cqi; line-height: 0.9; margin-bottom: 1.5rem; }
 .door small { font-size: 0.9375rem; font-weight: 450; color: var(--quiet); }
 .door input:not([type=checkbox]), .door textarea { display: block; width: 100%; min-height: 48px; margin-top: 0.4rem; padding: 0.65rem 0.9rem; border: 1px solid var(--quiet); border-radius: var(--radius-m); background: var(--panel); color: var(--text); font: inherit; font-weight: 450; }
 .door textarea { min-height: 8rem; resize: vertical; }
+.door .prefixed { display: flex; align-items: center; margin-top: 0.4rem; padding-left: 0.9rem; border: 1px solid var(--quiet); border-radius: var(--radius-m); background: var(--panel); cursor: text; }
+.door .prefixed input:not([type=checkbox]) { flex: 1; min-width: 0; margin: 0; padding-left: 0; border: 0; background: none; outline: none; }
+.door .prefixed:focus-within { outline: 3px solid currentColor; outline-offset: 2px; }
 .door ::placeholder { color: var(--quiet); opacity: 1; }
 .door .tick { display: flex; gap: 0.7rem; align-items: center; min-height: 44px; font-weight: 450; }
 .door .tick input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
 .door button { font: 650 1rem Archivo, sans-serif; cursor: pointer; }
-.door button:disabled { opacity: 0.6; cursor: default; }
+/* While a form is being sent: a turning ring in the button, and quiet fields. contact.js sets aria-busy. */
+.door[aria-busy=true] label { opacity: 0.5; pointer-events: none; }
+.door[aria-busy=true] button { gap: 0.6rem; cursor: progress; }
+.door[aria-busy=true] button::before { content: ''; width: 1.1em; height: 1.1em; border: 3px solid color-mix(in srgb, currentColor 35%, transparent); border-top-color: currentColor; border-radius: 50%; animation: turn 0.8s linear infinite; }
+@keyframes turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .door[aria-busy=true] button::before { animation: none; } }
 .door .fine { margin: 1rem 0 0; font-size: 0.9375rem; color: var(--quiet); }
 .door .problem { margin: 0 0 1rem; font-weight: 650; color: var(--accent); }
 .door .trap { position: absolute; left: -999rem; }

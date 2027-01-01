@@ -96,9 +96,16 @@ test('wrong forms are refused', async () => {
   }
 });
 
+test('the name of an app always starts with Blood', async () => {
+  for (const [typed, name] of [['notes', 'BloodNotes'], ['BloodNotes', 'BloodNotes'], ['blood notes', 'BloodNotes'], ['Blood', '-'], ['', '-']]) {
+    const { mails } = await send({ ...IDEA, app: typed });
+    assert.match(mails[0].text, new RegExp(`^App: ${name}\n`), typed);
+  }
+});
+
 test('line breaks cannot reach the subject', async () => {
   const { mails } = await send({ ...IDEA, app: 'A\r\nBcc: x' });
-  assert.equal(mails[0].subject, 'App idea: A Bcc: x');
+  assert.equal(mails[0].subject, 'App idea: BloodA Bcc: x');
 });
 
 test('other pages, large bodies and too many forms are refused', async () => {
