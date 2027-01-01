@@ -1,0 +1,67 @@
+{
+  "name": "BloodMail",
+  "status": "idea",
+  "source": "https://github.com/BloodApps/BloodApps.github.io/issues/36",
+  "en": {
+    "title": "Email that stays with you",
+    "description": "BloodMail is meant to receive and write email: several accounts, folders, search, attachments.",
+    "features": [
+      {
+        "title": "Straight to your provider",
+        "text": "No BloodApps server in between. Mail stays with you and your provider."
+      },
+      {
+        "title": "Safe passwords",
+        "text": "In the key store of your system, never as plain text in a file."
+      },
+      {
+        "title": "No trackers",
+        "text": "Nothing in a mail loads or runs without your click."
+      },
+      {
+        "title": "Step by step",
+        "text": "First one IMAP account with text, then Gmail and Outlook.com."
+      }
+    ],
+    "requirements": [
+      "No app yet. The encryption of Blood is not independently audited yet"
+    ],
+    "join": "Tell us what your mail program is missing.",
+    "questions": [
+      "What should BloodMail do better than Thunderbird?",
+      "Which provider matters first?",
+      "Only mail, or calendar and contacts too?"
+    ]
+  },
+  "de": {
+    "title": "E-Mail, die bei dir bleibt",
+    "description": "BloodMail soll Mails empfangen und schreiben: mehrere Konten, Ordner, Suche, Anhänge.",
+    "features": [
+      {
+        "title": "Direkt zum Anbieter",
+        "text": "Kein Server von BloodApps dazwischen. Mails bleiben bei dir und deinem Anbieter."
+      },
+      {
+        "title": "Passwörter sicher",
+        "text": "Im Schlüsselbund des Systems, nie als Klartext in einer Datei."
+      },
+      {
+        "title": "Keine Tracker",
+        "text": "Nichts aus einer Mail lädt oder läuft ohne deinen Klick."
+      },
+      {
+        "title": "Schritt für Schritt",
+        "text": "Zuerst ein IMAP-Konto mit Text, dann Gmail und Outlook.com."
+      }
+    ],
+    "requirements": [
+      "Noch keine App. Die Verschlüsselung von Blood ist noch nicht unabhängig geprüft"
+    ],
+    "join": "Sag uns, was dir an deinem Mailprogramm fehlt.",
+    "questions": [
+      "Was soll BloodMail besser machen als Thunderbird?",
+      "Welcher Anbieter zählt zuerst?",
+      "Nur Mail, oder auch Kalender und Kontakte?"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "BloodStore",
+  "status": "idea",
+  "source": "https://github.com/BloodApps/BloodApps.github.io/issues/27",
+  "en": {
+    "title": "Apps that have been checked",
+    "description": "BloodStore is meant to list apps that BloodApps has verified. Others should be able to submit theirs.",
+    "features": [
+      {
+        "title": "A catalogue first",
+        "text": "A list of checked apps on the website, submitted through GitHub."
+      },
+      {
+        "title": "A real check",
+        "text": "Open source code, a scan for private data and weak spots, a list of access rights, a review by a person."
+      },
+      {
+        "title": "A store app later",
+        "text": "Install and update on Linux, Windows and macOS."
+      },
+      {
+        "title": "Maybe paid apps",
+        "text": "Possible for apps from others. The apps of BloodApps stay free."
+      }
+    ],
+    "requirements": [
+      "No app yet, only an idea"
+    ],
+    "join": "Tell us what a store has to do for you.",
+    "questions": [
+      "Does BloodApps keep a share of paid apps?",
+      "Who reviews, how fast, and what happens after a rejection?",
+      "Who is legally responsible?"
+    ]
+  },
+  "de": {
+    "title": "Apps, die geprüft wurden",
+    "description": "BloodStore soll Apps zeigen, die BloodApps geprüft hat. Auch andere sollen ihre Apps einreichen können.",
+    "features": [
+      {
+        "title": "Zuerst ein Katalog",
+        "text": "Eine Liste geprüfter Apps auf der Webseite, eingereicht wird über GitHub."
+      },
+      {
+        "title": "Eine echte Prüfung",
+        "text": "Offener Quelltext, Suche nach privaten Daten und Schwachstellen, Liste der Zugriffsrechte, Ansehen durch einen Menschen."
+      },
+      {
+        "title": "Später eine Store-App",
+        "text": "Installieren und aktualisieren auf Linux, Windows und macOS."
+      },
+      {
+        "title": "Vielleicht bezahlte Apps",
+        "text": "Möglich für Apps von anderen. Die Apps von BloodApps bleiben gratis."
+      }
+    ],
+    "requirements": [
+      "Noch keine App, nur eine Idee"
+    ],
+    "join": "Sag uns, was ein Store für dich können muss.",
+    "questions": [
+      "Behält BloodApps einen Anteil an bezahlten Apps?",
+      "Wer prüft, wie schnell, und was passiert nach einer Ablehnung?",
+      "Wer ist rechtlich verantwortlich?"
+    ]
+  }
+}

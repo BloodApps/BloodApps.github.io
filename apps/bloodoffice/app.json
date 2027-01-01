@@ -1,0 +1,67 @@
+{
+  "name": "BloodOffice",
+  "status": "idea",
+  "source": "https://github.com/BloodApps/BloodApps.github.io/issues/37",
+  "en": {
+    "title": "Documents, tables and slides",
+    "description": "BloodOffice is meant to bring small, good programs for everyday use. Not a full replacement for Microsoft Office.",
+    "features": [
+      {
+        "title": "Tables first",
+        "text": "Cells and formulas, CSV and simple xlsx files."
+      },
+      {
+        "title": "Protects your files",
+        "text": "What BloodOffice does not know is never overwritten without a warning."
+      },
+      {
+        "title": "Survives crashes",
+        "text": "At most the last minute of work is lost."
+      },
+      {
+        "title": "Later",
+        "text": "Documents and slides."
+      }
+    ],
+    "requirements": [
+      "No app yet. The largest idea of all"
+    ],
+    "join": "Tell us what you need every day.",
+    "questions": [
+      "What should it do better than LibreOffice and ONLYOFFICE?",
+      "One app with three parts, or three small ones?",
+      "Does one person work on a document, or several?"
+    ]
+  },
+  "de": {
+    "title": "Texte, Tabellen und Folien",
+    "description": "BloodOffice soll einfache, gute Programme für den Alltag bringen. Kein vollständiger Ersatz für Microsoft Office.",
+    "features": [
+      {
+        "title": "Zuerst Tabellen",
+        "text": "Zellen und Formeln, CSV und einfache xlsx-Dateien."
+      },
+      {
+        "title": "Dateien schützen",
+        "text": "Was BloodOffice nicht kennt, wird nie ohne Warnung überschrieben."
+      },
+      {
+        "title": "Crash-sicher",
+        "text": "Höchstens die letzte Minute Arbeit geht verloren."
+      },
+      {
+        "title": "Später",
+        "text": "Texte und Folien."
+      }
+    ],
+    "requirements": [
+      "Noch keine App. Die grösste Idee von allen"
+    ],
+    "join": "Sag uns, was du jeden Tag brauchst.",
+    "questions": [
+      "Was soll es besser machen als LibreOffice und ONLYOFFICE?",
+      "Eine App mit drei Teilen oder drei kleine?",
+      "Arbeitet man allein oder zu mehreren an einem Dokument?"
+    ]
+  }
+}
