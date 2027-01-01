@@ -19,27 +19,31 @@ Every push to `main` that changes `site/` publishes the page. Cloudflare does th
 
 ### Add an app
 
-Every app and project stands in the list `#apps` of `site/index.html`, with a status. Keep it the same as the list in the [profile of the organization](https://github.com/BloodApps/.github/blob/main/profile/README.md).
+Every app and project stands in the list `#apps` of `site/index.html`. Copy a `<li class="row">`, and change the link, the text and the status. `data-kind` is `build` or `idea` and decides where the filter above the list shows it. `data-bloody-react` is the mood of Bloody while someone points at the link, one of those in `site/bloody/bloody.js`.
 
-Every app also has a bag on the rack: copy a `<li class="bag small">` in `site/index.html` and change the link and the text. `--fill` says how full the bag is, from 0 to 1: the further the app, the fuller. Keep the empty bag last. Visitors can push the rack sideways.
+Keep the list the same as the one in the [profile of the organization](https://github.com/BloodApps/.github/blob/main/profile/README.md).
+
+### Colours and fonts
+
+The page uses the theme Arterial of [BloodTheme](https://github.com/BloodApps/BloodTheme), light and dark. `site/theme.css` is a copy, so change a colour in BloodTheme first. The fonts are the page's own: Anybody for titles, Archivo for text. Everything is flat.
 
 ### Files
 
 | File | What it does |
 |---|---|
 | `site/index.html` | All the text |
-| `site/style.css` | The look. The page is a tube of blood after the centrifuge: plasma on top, blood below |
-| `site/buttons.css` | The blood in the buttons. The same file is in the repository of BloodCode, so change both |
-| `site/buttons.js` | Makes that blood a moving liquid in a glass body, with WebGL2. Shared with BloodCode too |
-| `site/rack.js` | Moves the bags, the blood in the tubes and the surface of the blood. The page is complete without it |
-| `site/paint.js` | Draws them, with WebGL2 and canvas, and prints the labels onto the bags. Their text stays a normal part of the page |
+| `site/theme.css` | Colours, spacing and radii, copied from BloodTheme |
+| `site/style.css` | The look of all pages |
+| `site/site.js` | The switch for light and dark, the pause button, the filter of the list and the mark in the side bar. The page is complete without it, and it stores nothing |
+| `site/bloody/` | Bloody, our mascot. `bloody.js` has the eyes and moods, `liquid.js` the body, and `bloody-web.js` moves him between the places marked with `data-bloody` |
 | `site/liquid.js` | Draws thick, shiny blood with drops and strings, with WebGL2 |
 | `site/blood.js` | The blood between this page and the one of BloodCode. The same file is in the other repository, so change both |
 | `logo/draw.py` | Draws the logo, a drop made of four app tiles, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
 | `site/_headers` | Keeps Cloudflare from adding its analytics script to the page |
 | `.github/check_site.py`, `.github/workflows/ci.yml` | The check that keeps a broken website out of `main` |
 | `.githooks/`, `.github/workflows/private-data.yml` | The check for private data and for commit messages. This is the original, every app has a copy, so change them all |
-| `site/img/bags.webp`, `moved.webp`, `ports.webp`, `hook.webp`, `tip.webp` | Pictures of the 3D models in [`models/`](models/README.md) |
+| `site/img/og.jpg` | The picture that other sites show next to a link to this page |
+| `models/`, `site/rack.js`, `site/paint.js`, `site/buttons.*`, other pictures in `site/img/` | The blood bags of the former design. No page uses them any more, and they are to be removed |
 
 The page loads nothing from other hosts and does not track anyone. Please keep it that way.
 
