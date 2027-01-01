@@ -4,6 +4,7 @@
 It fails when
   - a link or file reference in site/ points to nothing,
   - a script in site/ does not parse, or a tag around it is broken,
+  - the page links a website of ours that site/sites.js does not list, so no blood would lead there,
   - wrangler.jsonc is not valid.
 
 Run it with: python3 .github/check_site.py
@@ -343,11 +344,21 @@ def check_wrangler():
         report(path.name, '"not_found_handling" is "404-page", but site/404.html is missing')
 
 
+def check_blood():
+    """Every website of ours that the page links has to be known to blood.js, which reads site/sites.js."""
+    known = {name.lower() for name in re.findall(r"site\('(\w+)'", (SITE / 'sites.js').read_text(encoding='utf-8'))}
+    index = (SITE / 'index.html').read_text(encoding='utf-8')
+    for host in sorted(set(re.findall(r'href="https://(\w+)\.bloodapps\.org/', index))):
+        if host not in known:
+            report('site/sites.js', f'"{host}" is linked from the page but missing here; copy web/sites.js of BloodTheme')
+
+
 def main():
     if not shutil.which('node'):
         sys.exit('Node.js is missing, so the scripts cannot be checked.')
     pages = check_site()
     check_wrangler()
+    check_blood()
     for problem in problems:
         print(problem)
     summary = f"{pages} pages, {checked['scripts']} scripts and {checked['references']} references checked"
