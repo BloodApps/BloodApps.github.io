@@ -22,3 +22,4 @@ jobs:
       # Python and Node.js are part of the runner.
       - run: python3 .github/check_site.py
       - run: node --test worker/*.test.mjs
+      - run: python3 .github/check_apps.py

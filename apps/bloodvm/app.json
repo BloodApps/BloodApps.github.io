@@ -1,0 +1,59 @@
+{
+  "name": "BloodVM",
+  "status": "idea",
+  "source": "https://github.com/BloodApps/BloodApps.github.io/issues/35",
+  "en": {
+    "title": "Virtual machines in a few clicks",
+    "description": "BloodVM is meant to run Windows, macOS, Linux or Android: pick the system, pick the size, start.",
+    "features": [
+      {
+        "title": "A window for QEMU",
+        "text": "Proven technology does the work, BloodVM picks good settings."
+      },
+      {
+        "title": "Checks downloads",
+        "text": "Systems come from their makers and are compared with their checksums."
+      },
+      {
+        "title": "Honest about licences",
+        "text": "Windows needs its own licence, macOS may only run on Apple computers."
+      }
+    ],
+    "requirements": [
+      "Suggested start: Linux in the machine on a Linux computer"
+    ],
+    "join": "Tell us what you use virtual machines for.",
+    "questions": [
+      "What should BloodVM do better than Quickemu, GNOME Boxes or VirtualBox?",
+      "Which computers does it run on first?",
+      "What do you need the machines for?"
+    ]
+  },
+  "de": {
+    "title": "Virtuelle Maschinen mit wenigen Klicks",
+    "description": "BloodVM soll Windows, macOS, Linux oder Android starten: System wählen, Grösse wählen, los.",
+    "features": [
+      {
+        "title": "Ein Fenster für QEMU",
+        "text": "Die bewährte Technik macht die Arbeit, BloodVM wählt gute Einstellungen."
+      },
+      {
+        "title": "Prüft Downloads",
+        "text": "Systeme kommen direkt vom Hersteller und werden mit seiner Prüfsumme verglichen."
+      },
+      {
+        "title": "Ehrlich bei Lizenzen",
+        "text": "Windows braucht eine eigene Lizenz, macOS darf nur auf Apple-Computern laufen."
+      }
+    ],
+    "requirements": [
+      "Vorschlag für den Anfang: Linux in der Maschine auf einem Linux-Computer"
+    ],
+    "join": "Sag uns, wofür du virtuelle Maschinen brauchst.",
+    "questions": [
+      "Was soll BloodVM besser machen als Quickemu, GNOME Boxes oder VirtualBox?",
+      "Auf welchen Computern läuft es zuerst?",
+      "Wofür brauchst du die Maschinen?"
+    ]
+  }
+}

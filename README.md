@@ -23,6 +23,14 @@ Every app and project stands in the list `#apps` of `site/index.html`. Copy a `<
 
 Keep the list the same as the one in the [profile of the organization](https://github.com/BloodApps/.github/blob/main/profile/README.md).
 
+### Websites of the apps without a repository
+
+BloodStore, BloodVM, BloodMail and BloodOffice are ideas, so their websites live here, one folder each in `apps/`: the texts in `app.json` and the Cloudflare settings in `wrangler.jsonc`. They use the shared [template of BloodTheme](https://github.com/BloodApps/BloodTheme/tree/main/web) at the commit that `apps/build.sh` names.
+
+To see a page, run `sh apps/build.sh bloodstore` and `python3 -m http.server -d apps/bloodstore/_site`. `python3 .github/check_apps.py` builds all of them, as CI does for every pull request.
+
+Each page is its own Cloudflare Worker with the name of its folder, at `<folder>.bloodapps.org`. A new Worker and its address need the agreement of the maintainer.
+
 ### Colours and fonts
 
 The page uses the theme Vein of [BloodTheme](https://github.com/BloodApps/BloodTheme), light and dark. `site/theme.css` is a copy, so change a colour in BloodTheme first. The fonts are the page's own: Anybody for titles, Archivo for text. Names of apps in the list are in Archivo, because the capitals inside a name hardly show in Anybody. Everything is flat.

@@ -1,0 +1,12 @@
+// Puts https://bloodmail.bloodapps.org/ online at Cloudflare through Workers Builds. From the root of the repository:
+// build command "sh apps/build.sh bloodmail", deploy command "npx wrangler deploy -c apps/bloodmail/wrangler.jsonc".
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "bloodmail",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./_site", "not_found_handling": "404-page" },
+  // Cloudflare also builds every pull request, as a check, and needs this block for it. These builds have no public address.
+  "previews": {},
+  // Cloudflare creates the DNS record and the certificate for this name by itself.
+  "routes": [{ "pattern": "bloodmail.bloodapps.org", "custom_domain": true }]
+}
