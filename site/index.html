@@ -209,18 +209,33 @@
         </ol>
       </section>
       <section class="col two">
-        <div class="panel door" id="member">
+        <!-- Both forms go to worker/index.js. contact.js shows the answer in place; without it the answer is a page. -->
+        <form class="panel door" id="member" method="post" action="https://bloodapps.org/contact">
           <h2>Become a member</h2>
-          <p>Members belong to BloodApps on GitHub. You can show the membership on your profile, and issues can be assigned to you. Merging stays with the maintainer.</p>
-          <p>Tell us in a short form what you would like to work on. The maintainer reads it and sends you an invitation on GitHub. The form is public, and you need a GitHub account.</p>
-          <p class="actions"><a class="btn main" href="https://github.com/BloodApps/BloodApps.github.io/issues/new?template=join.yml" data-bloody-react="love">Ask to join</a></p>
-        </div>
-        <div class="panel door" id="idea">
+          <p>Members belong to BloodApps on GitHub and can show it on their profile. You do not have to be a member to contribute, and merging stays with the maintainer.</p>
+          <input type="hidden" name="form" value="join">
+          <label>GitHub name <input name="github" required maxlength="39" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="octocat"></label>
+          <label>Email <small>optional, only for questions</small> <input name="email" type="email" maxlength="200" autocomplete="email"></label>
+          <label>What would you like to work on? <textarea name="work" required maxlength="2000" rows="4"></textarea></label>
+          <label class="tick"><input type="checkbox" name="rules" value="yes" required> <span>I will follow the <a href="https://github.com/BloodApps/BloodCode/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>.</span></label>
+          <label class="trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="problem" role="alert" hidden></p>
+          <p class="actions"><button class="btn main" data-bloody-react="love">Ask to join</button></p>
+          <p class="fine">Only the maintainer reads this. <a href="/privacy#contact">What happens with your data</a></p>
+        </form>
+        <form class="panel door" id="idea" method="post" action="https://bloodapps.org/contact">
           <h2>Suggest the next app</h2>
-          <p>Describe the problem your app solves, who has that problem, and whether you would help to build it.</p>
-          <p>You can also bring an app that you have already started. It has to be open source, and written in Blood or on its way there.</p>
-          <p class="actions"><a class="btn main" href="https://github.com/BloodApps/BloodApps.github.io/issues/new?template=app-idea.yml" data-bloody-react="surprised">Suggest an app</a></p>
-        </div>
+          <p>A new idea, or an app that you have already started. It has to be open source, and written in Blood or on its way there.</p>
+          <input type="hidden" name="form" value="idea">
+          <label>Name of the app <small>optional</small> <input name="app" maxlength="60" placeholder="BloodAppname"></label>
+          <label>Email <small>optional, only for questions</small> <input name="email" type="email" maxlength="200" autocomplete="email"></label>
+          <label>What problem does it solve, and for whom? <textarea name="problem" required maxlength="2000" rows="4"></textarea></label>
+          <label class="tick"><input type="checkbox" name="help" value="yes"> <span>I would like to help build it.</span></label>
+          <label class="trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="problem" role="alert" hidden></p>
+          <p class="actions"><button class="btn main" data-bloody-react="surprised">Suggest an app</button></p>
+          <p class="fine">Your idea becomes a public issue on GitHub, without your email. <a href="/privacy#contact">What happens with your data</a></p>
+        </form>
       </section>
       <section class="col" id="rules">
         <h2>What we agree on</h2>
@@ -248,6 +263,7 @@
   </div>
 </div>
 <script type="module" src="site.js"></script>
+<script type="module" src="contact.js"></script>
 <script type="module" src="blood.js"></script>
 <script defer src="bloody/bloody.js"></script>
 <script defer src="bloody/liquid.js"></script>

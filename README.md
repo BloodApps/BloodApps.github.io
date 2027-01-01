@@ -13,7 +13,7 @@ Once after cloning, install the hooks that keep private data out: `sh .githooks/
 
 The page is in `site/`: plain HTML, CSS and some scripts. There is no build step. To see it, start a web server in that folder, for example `python3 -m http.server`.
 
-GitHub Actions checks every pull request and `main`: that no link or file reference in `site/` points to nothing, that every script parses and that `wrangler.jsonc` is valid. To check the same on your computer, run `python3 .github/check_site.py`. It needs Python and Node.js, and no packages.
+GitHub Actions checks every pull request and `main`: that no link or file reference in `site/` points to nothing, that every script parses and that `wrangler.jsonc` is valid. To check the same on your computer, run `python3 .github/check_site.py` and `node --test worker/*.test.mjs`. It needs Python and Node.js, and no packages.
 
 Every push to `main` that changes `site/` publishes the page. Cloudflare does that for https://bloodapps.org/, as described in `wrangler.jsonc`, and GitHub Pages for https://bloodapps.github.io/. Do not set a custom domain at GitHub: it would move BloodCode's page to another address.
 
@@ -38,6 +38,8 @@ The page uses the theme Arterial of [BloodTheme](https://github.com/BloodApps/Bl
 | `site/bloody/` | Bloody, our mascot. `bloody.js` has the eyes and moods, `liquid.js` the body, and `bloody-web.js` moves him between the places marked with `data-bloody` |
 | `site/blood.js` | The blood between this page and the one of BloodCode: Bloody fills the window, and on the next page it gathers in him again. The same file is in the other repository, so change both |
 | `logo/draw.py` | Draws the logo, a drop made of four app tiles, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
+| `worker/index.js` | Takes the forms "Ask to join" and "Suggest an app": mails both, and makes an issue of an idea |
+| `site/contact.js` | Sends the forms without leaving the page |
 | `site/_headers` | Keeps Cloudflare from adding its analytics script to the page |
 | `.github/check_site.py`, `.github/workflows/ci.yml` | The check that keeps a broken website out of `main` |
 | `.githooks/`, `.github/workflows/private-data.yml` | The check for private data and for commit messages. This is the original, every app has a copy, so change them all |

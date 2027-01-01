@@ -21,3 +21,4 @@ jobs:
           persist-credentials: false
       # Python and Node.js are part of the runner.
       - run: python3 .github/check_site.py
+      - run: node --test worker/*.test.mjs
