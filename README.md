@@ -37,6 +37,7 @@ The page uses the theme Vein of [BloodTheme](https://github.com/BloodApps/BloodT
 | `site/site.js` | The switch for light and dark, the pause button, the filter of the list and the mark in the side bar. The page is complete without it, and it stores nothing |
 | `site/bloody/` | Bloody, our mascot. `bloody.js` has the eyes and moods, `liquid.js` the body, and `bloody-web.js` moves him between the places marked with `data-bloody` |
 | `site/blood.js` | The blood between this page and those of BloodCode and BloodTheme: Bloody fills the window, and on the next page it gathers in him again. The same file is in the other repositories, so change all three |
+| `site/blood-logos.js` | Moves a logo marked with `data-blood-logo` once when it is first seen and while the pointer or keyboard focus is on it. Not with reduced motion or when the page is paused. The same file is in the other repositories, so change all three |
 | `logo/draw.py` | Draws the logo, a drop made of four app tiles in three reds on a dark ground, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
 | `worker/index.js` | Takes the forms "Ask to join" and "Suggest an app": mails both, and makes an issue of an idea |
 | `site/contact.js` | Sends the forms without leaving the page |
