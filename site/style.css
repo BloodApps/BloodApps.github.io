@@ -154,6 +154,7 @@ h1 { font-size: 18.2cqi; line-height: 0.9; margin-bottom: 1.5rem; }
 .door button { font: 650 1rem Archivo, sans-serif; cursor: pointer; }
 .door button:disabled { opacity: 0.6; cursor: default; }
 .door .fine { margin: 1rem 0 0; font-size: 0.9375rem; color: var(--quiet); }
+.door .problem { margin: 0 0 1rem; font-weight: 650; color: var(--accent); }
 .door .trap { position: absolute; left: -999rem; }
 .door .sent { display: grid; place-items: center; align-content: center; flex: 1; text-align: center; }
 .door .sent .bloody { width: 200px; margin-bottom: 1rem; }

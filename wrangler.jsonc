@@ -3,10 +3,18 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "bloodapps",
   "compatibility_date": "2026-12-17",
+  // Takes the two forms of the start page. Its secret GITHUB_TOKEN is set at Cloudflare, never in a file.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./site",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/contact"]
   },
+  // The Worker for info@bloodapps.org. Only it knows the private address.
+  "services": [{ "binding": "MAIL", "service": "bloodapps-mail", "entrypoint": "ContactForm" }],
+  // Three forms in a minute from one address.
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }],
   // Cloudflare also builds every pull request, as a check, and needs this block for it. These builds have no public address.
   "previews": {},
   // Cloudflare creates the DNS records and the certificates for these names by itself.
