@@ -1,5 +1,5 @@
 """Shared parts of the 3D models: light, camera, materials and rendering.
-A smaller copy of the kit that also draws the models on the website of BloodRunner."""
+A smaller copy of the kit that also draws the models on the website of BloodCode."""
 
 import math
 import os

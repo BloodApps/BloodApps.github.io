@@ -4,7 +4,7 @@ They hold for every app and every repository of BloodApps. A repository can add 
 
 ## In short
 
-1. The name starts with **Blood**: BloodRunner, BloodAppname.
+1. The name starts with **Blood**: BloodCode, BloodAppname.
 2. A clear description says what the app does and for whom.
 3. Commits follow Conventional Commits.
 4. Security comes before features.
@@ -12,7 +12,7 @@ They hold for every app and every repository of BloodApps. A repository can add 
 
 ## Name
 
-`Blood` and a word that says what the app is about, written as one word with a capital letter each: `BloodRunner`. Use the same spelling in the app, the repository, the website and the documents. Commands and file names may be in lower case.
+`Blood` and a word that says what the app is about, written as one word with a capital letter each: `BloodCode`. Use the same spelling in the app, the repository, the website and the documents. Commands and file names may be in lower case.
 
 ## Description
 
@@ -31,7 +31,7 @@ The README also says which systems the app runs on, how far it is, and what it c
 - [`AGENTS.md`](AGENTS.md), which leads every AI model and coding tool to the shared [way of working](https://github.com/BloodApps/BloodFlow). Copy it unchanged from this repository
 - code in [Blood](https://blood-lang.org/), or a plan for how it gets there
 
-[BloodRunner](https://github.com/BloodApps/BloodRunner) is a good example to copy from. The [Code of Conduct](https://github.com/BloodApps/BloodRunner/blob/main/CODE_OF_CONDUCT.md) applies everywhere.
+[BloodCode](https://github.com/BloodApps/BloodCode) is a good example to copy from. The [Code of Conduct](https://github.com/BloodApps/BloodCode/blob/main/CODE_OF_CONDUCT.md) applies everywhere.
 
 ## Commits
 

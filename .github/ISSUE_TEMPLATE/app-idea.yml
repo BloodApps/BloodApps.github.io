@@ -11,7 +11,7 @@ body:
     id: name
     attributes:
       label: What could the app be called?
-      description: The name of every app starts with Blood, as in BloodRunner. Leave it empty if you have no idea yet.
+      description: The name of every app starts with Blood, as in BloodCode. Leave it empty if you have no idea yet.
       placeholder: BloodAppname
   - type: textarea
     id: problem
