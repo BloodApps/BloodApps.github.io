@@ -43,7 +43,6 @@ The page uses the theme Arterial of [BloodTheme](https://github.com/BloodApps/Bl
 | `.github/check_site.py`, `.github/workflows/ci.yml` | The check that keeps a broken website out of `main` |
 | `.githooks/`, `.github/workflows/private-data.yml` | The check for private data and for commit messages. This is the original, every app has a copy, so change them all |
 | `site/img/og.jpg` | The picture that other sites show next to a link to this page |
-| `models/`, `site/rack.js`, `site/paint.js`, `site/buttons.*`, other pictures in `site/img/` | The blood bags of the former design. No page uses them any more, and they are to be removed |
 
 The page loads nothing from other hosts and does not track anyone. Please keep it that way.
 
