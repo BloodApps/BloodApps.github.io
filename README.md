@@ -36,8 +36,7 @@ The page uses the theme Arterial of [BloodTheme](https://github.com/BloodApps/Bl
 | `site/style.css` | The look of all pages |
 | `site/site.js` | The switch for light and dark, the pause button, the filter of the list and the mark in the side bar. The page is complete without it, and it stores nothing |
 | `site/bloody/` | Bloody, our mascot. `bloody.js` has the eyes and moods, `liquid.js` the body, and `bloody-web.js` moves him between the places marked with `data-bloody` |
-| `site/liquid.js` | Draws thick, shiny blood with drops and strings, with WebGL2 |
-| `site/blood.js` | The blood between this page and the one of BloodCode. The same file is in the other repository, so change both |
+| `site/blood.js` | The blood between this page and the one of BloodCode: Bloody fills the window, and on the next page it gathers in him again. The same file is in the other repository, so change both |
 | `logo/draw.py` | Draws the logo, a drop made of four app tiles, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
 | `site/_headers` | Keeps Cloudflare from adding its analytics script to the page |
 | `.github/check_site.py`, `.github/workflows/ci.yml` | The check that keeps a broken website out of `main` |
