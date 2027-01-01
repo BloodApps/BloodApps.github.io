@@ -23,6 +23,10 @@ Every app and project stands in the list `#apps` of `site/index.html`. Copy a `<
 
 Keep the list the same as the one in the [profile of the organization](https://github.com/BloodApps/.github/blob/main/profile/README.md).
 
+### The menu on the left
+
+The menu with all apps is the same on every website of BloodApps and is not part of this repository: the page loads [`menu.js` of BloodTheme](https://github.com/BloodApps/BloodTheme/blob/main/web/menu.js) when it is shown. A new app shows up in it through `web/sites.js` there; the list `#apps` above is still written here.
+
 ### Websites of the apps without a repository
 
 BloodStore, BloodVM, BloodMail and BloodOffice are ideas, so their websites live here, one folder each in `apps/`: the texts in `app.json` and the Cloudflare settings in `wrangler.jsonc`. They use the shared [template of BloodTheme](https://github.com/BloodApps/BloodTheme/tree/main/web) at the commit that `apps/build.sh` names.
@@ -54,7 +58,7 @@ The page uses the theme Vein of [BloodTheme](https://github.com/BloodApps/BloodT
 | `.githooks/`, `.github/workflows/private-data.yml` | The check for private data and for commit messages. This is the original, every app has a copy, so change them all |
 | `site/img/og.jpg` | The picture that other sites show next to a link to this page |
 
-The page loads nothing from other hosts and does not track anyone. Please keep it that way.
+Apart from the menu, which comes from `bloodtheme.bloodapps.org`, the page loads nothing from other hosts. It does not track anyone. Please keep it that way.
 
 ## Project, issues and labels
 
