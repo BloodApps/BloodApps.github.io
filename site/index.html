@@ -24,9 +24,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bloody, a round red drop of blood with a dark visor, next to the words: We build apps in the open.">
 <meta name="twitter:card" content="summary_large_image">
-<style>.blood-in::after { content: ""; position: fixed; inset: 0; z-index: 99; background: #a80a20; animation: drained .3s 4s forwards; } .blood-in.fades::after { animation: faded .4s forwards; } @keyframes drained { to { opacity: 0; visibility: hidden; } } @keyframes faded { to { opacity: 0; visibility: hidden; } }</style>
+<style>.blood-in::after { content: ""; position: fixed; inset: 0; z-index: 99; background: #cf2440; animation: drained .3s 4s forwards; } @keyframes drained { to { opacity: 0; visibility: hidden; } }</style>
 <script>
-  // Who arrives from another page of BloodApps, also with back or forward, starts in blood. blood.js lets it drain.
+  // Who arrives from another page of BloodApps, also with back or forward, starts in blood. blood.js lets it gather in Bloody.
   {
     const { blood, away } = history.state ?? {}, arrived = location.hash === '#blood-in';
     const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
