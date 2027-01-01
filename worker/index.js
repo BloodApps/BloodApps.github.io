@@ -28,6 +28,12 @@ const line = (text) => text.replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ').trim();
 /** Text of several lines, without other control characters. */
 const block = (text) => text.replace(/\r\n?/g, '\n').replace(/[^\P{Cc}\n\t]/gu, '').trim();
 
+/** Every app is called Blood and then a name that starts with a capital. The form shows "Blood" in front of its field. */
+const appName = (text) => {
+  const name = text.replace(/^blood\s*/i, '');
+  return name && `Blood${name[0].toUpperCase()}${name.slice(1)}`;
+};
+
 /** The checked fields of a form, or null when something is missing or wrong. */
 export function read(data) {
   const kind = data.get('form');
@@ -39,6 +45,7 @@ export function read(data) {
     if (value.length > longest || (required && !value)) return null;
     fields[name] = value;
   }
+  if (fields.app) fields.app = appName(fields.app);
   if (fields.email && !EMAIL.test(fields.email)) return null;
   if (kind === 'join' && !GITHUB_NAME.test(fields.github)) return null;
   return fields;
