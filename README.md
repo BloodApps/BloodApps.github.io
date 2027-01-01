@@ -1,6 +1,6 @@
 # bloodapps.org
 
-The website of [BloodApps](https://github.com/BloodApps), an open source organization. BloodRunner is its first app. All apps are to be written in the programming language [Blood](https://blood-lang.org/) ([source](https://github.com/anomalyco/blood)). BloodRunner still runs on TypeScript and Rust, and its rewrite is planned.
+The website of [BloodApps](https://github.com/BloodApps), an open source organization. BloodCode is its first app. All apps are to be written in the programming language [Blood](https://blood-lang.org/) ([source](https://github.com/anomalyco/blood)). BloodCode still runs on TypeScript and Rust, and its rewrite is planned.
 
 - [Ask to join](https://github.com/BloodApps/BloodApps.github.io/issues/new?template=join.yml)
 - [Suggest an app](https://github.com/BloodApps/BloodApps.github.io/issues/new?template=app-idea.yml)
@@ -15,7 +15,7 @@ The page is in `site/`: plain HTML, CSS and some scripts. There is no build step
 
 GitHub Actions checks every pull request and `main`: that no link or file reference in `site/` points to nothing, that every script parses and that `wrangler.jsonc` is valid. To check the same on your computer, run `python3 .github/check_site.py`. It needs Python and Node.js, and no packages.
 
-Every push to `main` that changes `site/` publishes the page. Cloudflare does that for https://bloodapps.org/, as described in `wrangler.jsonc`, and GitHub Pages for https://bloodapps.github.io/. Do not set a custom domain at GitHub: it would move BloodRunner's page to another address.
+Every push to `main` that changes `site/` publishes the page. Cloudflare does that for https://bloodapps.org/, as described in `wrangler.jsonc`, and GitHub Pages for https://bloodapps.github.io/. Do not set a custom domain at GitHub: it would move BloodCode's page to another address.
 
 ### Add an app
 
@@ -29,12 +29,12 @@ Every app also has a bag on the rack: copy a `<li class="bag small">` in `site/i
 |---|---|
 | `site/index.html` | All the text |
 | `site/style.css` | The look. The page is a tube of blood after the centrifuge: plasma on top, blood below |
-| `site/buttons.css` | The blood in the buttons. The same file is in the repository of BloodRunner, so change both |
-| `site/buttons.js` | Makes that blood a moving liquid in a glass body, with WebGL2. Shared with BloodRunner too |
+| `site/buttons.css` | The blood in the buttons. The same file is in the repository of BloodCode, so change both |
+| `site/buttons.js` | Makes that blood a moving liquid in a glass body, with WebGL2. Shared with BloodCode too |
 | `site/rack.js` | Moves the bags, the blood in the tubes and the surface of the blood. The page is complete without it |
 | `site/paint.js` | Draws them, with WebGL2 and canvas, and prints the labels onto the bags. Their text stays a normal part of the page |
 | `site/liquid.js` | Draws thick, shiny blood with drops and strings, with WebGL2 |
-| `site/blood.js` | The blood between this page and the one of BloodRunner. The same file is in the other repository, so change both |
+| `site/blood.js` | The blood between this page and the one of BloodCode. The same file is in the other repository, so change both |
 | `logo/draw.py` | Draws the logo, a drop made of four app tiles, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
 | `site/_headers` | Keeps Cloudflare from adding its analytics script to the page |
 | `.github/check_site.py`, `.github/workflows/ci.yml` | The check that keeps a broken website out of `main` |
