@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BloodApps: open source apps that anyone can work on</title>
 <meta name="description" content="BloodApps is an open source organization. See which apps and projects are planned. Anyone can help, become a member or suggest the next app.">
-<meta name="theme-color" content="#f2cd78">
+<meta name="theme-color" content="#f6f3f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1517" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://bloodapps.org/">
 <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/touch-icon.png">
 <link rel="preload" href="fonts/anybody-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="buttons.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BloodApps">
 <meta property="og:title" content="We build apps in the open">
@@ -21,7 +22,7 @@
 <meta property="og:image" content="https://bloodapps.org/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A full blood bag labelled BloodCode hangs on a steel rail next to two empty ones and the words: We build apps in the open.">
+<meta property="og:image:alt" content="Bloody, a round red drop of blood with a dark visor, next to the words: We build apps in the open.">
 <meta name="twitter:card" content="summary_large_image">
 <style>.blood-in::after { content: ""; position: fixed; inset: 0; z-index: 99; background: #a80a20; animation: drained .3s 4s forwards; } .blood-in.fades::after { animation: faded .4s forwards; } @keyframes drained { to { opacity: 0; visibility: hidden; } } @keyframes faded { to { opacity: 0; visibility: hidden; } }</style>
 <script>
@@ -38,238 +39,218 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<button class="pause" type="button" aria-label="Pause animation" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="bars" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
-
-<header class="bar wrap">
-  <a class="brand" href="#top"><svg viewBox="80 70 864 864" width="38" height="38" aria-hidden="true"><path fill="#d0112b" d="M512 70C546.9 165.2 630.6 249.9 701.6 343.4A34 34 0 0 1 698.6 388L536 550.5A34 34 0 0 1 488 550.5L325.4 388A34 34 0 0 1 322.4 343.4C393.4 249.9 477.1 165.2 512 70ZM763.2 435.3C795.9 493.3 818 556.3 818 628A306 306 0 0 1 777.8 779.6A34 34 0 0 1 724.2 786.8L561.5 624A34 34 0 0 1 561.5 576L709.5 427.9A34 34 0 0 1 763.2 435.3ZM260.8 435.3C228.1 493.3 206 556.3 206 628A306 306 0 0 0 246.2 779.6A34 34 0 0 0 299.8 786.8L462.5 624A34 34 0 0 0 462.5 576L314.5 427.9A34 34 0 0 0 260.8 435.3Z"/><path fill="#8a0c1f" d="M701.2 868.5A306 306 0 0 1 322.8 868.5A34 34 0 0 1 319.7 817.7L488 649.5A34 34 0 0 1 536 649.5L704.3 817.7A34 34 0 0 1 701.2 868.5Z"/></svg>BloodApps</a>
-  <nav aria-label="Main">
-    <a href="#apps">Apps</a>
-    <a href="#join">Join in</a>
-    <a href="#rules">Rules</a>
-    <a href="https://github.com/BloodApps">GitHub</a>
-  </nav>
-</header>
-
-<main id="main" tabindex="-1">
-  <!-- Plasma: what there is. -->
-  <div class="plasma">
-    <section class="hero wrap" id="top">
-      <div class="hero-text">
-        <h1><span class="l1">We build </span><span class="l2">apps in the </span><span class="l3">open</span></h1>
-        <p>BloodApps is an open source organization. BloodCode is our first app, and more are planned. Anyone can help: with code, with a test on their own computer or with an idea for the next app.</p>
-        <p class="actions"><a class="btn" href="#join">Join in</a> <a class="btn ghost" href="#apps">See all apps</a></p>
-      </div>
-
-      <!--
-        The rack. Each app is one bag. To add an app, copy the first <li> and change the text.
-        --fill is how full the bag is, from 0 (empty) to 1.
-        With four or more bags, visitors can push the rack sideways.
-      -->
-      <ul class="rack" aria-label="Our apps">
-        <li class="bag" style="--fill: 0.86">
-          <a class="label" href="https://bloodcode.bloodapps.org/">
-            <svg class="code" viewBox="0 0 156 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v1h-2zM3 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM17 0h2v1h-2zM22 0h1v1h-1zM26 0h2v1h-2zM29 0h3v1h-3zM33 0h1v1h-1zM37 0h3v1h-3zM41 0h2v1h-2zM44 0h1v1h-1zM48 0h3v1h-3zM52 0h2v1h-2zM55 0h1v1h-1zM57 0h2v1h-2zM62 0h1v1h-1zM66 0h2v1h-2zM71 0h1v1h-1zM73 0h3v1h-3zM77 0h2v1h-2zM80 0h3v1h-3zM84 0h3v1h-3zM88 0h1v1h-1zM90 0h3v1h-3zM96 0h2v1h-2zM99 0h1v1h-1zM101 0h3v1h-3zM107 0h2v1h-2zM110 0h1v1h-1zM114 0h2v1h-2zM117 0h1v1h-1zM121 0h2v1h-2zM126 0h1v1h-1zM128 0h3v1h-3zM132 0h2v1h-2zM136 0h3v1h-3zM141 0h1v1h-1zM143 0h2v1h-2zM148 0h3v1h-3zM152 0h1v1h-1zM154 0h2v1h-2z"/></svg>
-            <strong>BloodCode</strong>
-            <span>Runs large AI models on your own PC</span>
-            <span class="foot"><span>Windows, Linux, macOS</span> <span>In development</span></span>
-          </a>
-        </li>
-        <li class="bag small" style="--fill: 0.45">
-          <a class="label" href="https://github.com/BloodApps/BloodLabel">
-            <strong>BloodLabel</strong>
-            <span>Your own record label</span>
-            <span class="foot">In development</span>
-          </a>
-        </li>
-        <li class="bag small low" style="--fill: 0.55">
-          <a class="label" href="https://bloodtheme.bloodapps.org/">
-            <strong>BloodTheme</strong>
-            <span>Shared themes for all apps</span>
-            <span class="foot">In development</span>
-          </a>
-        </li>
-        <li class="bag small" style="--fill: 0.15">
-          <a class="label" href="https://github.com/BloodApps/BloodNative">
-            <strong>BloodNative</strong>
-            <span>One way to use every device</span>
-            <span class="foot">Just started</span>
-          </a>
-        </li>
-        <li class="bag small low" style="--fill: 0.12">
-          <a class="label" href="https://github.com/BloodApps/BloodStudio/issues/1">
-            <strong>BloodStudio</strong>
-            <span>Build your own app with AI</span>
-            <span class="foot">Idea</span>
-          </a>
-        </li>
-        <li class="bag small" style="--fill: 0.12">
-          <a class="label" href="https://github.com/BloodApps/BloodApps.github.io/issues/27">
-            <strong>BloodStore</strong>
-            <span>A store for checked apps</span>
-            <span class="foot">Idea</span>
-          </a>
-        </li>
-        <li class="bag small low" style="--fill: 0.12">
-          <a class="label" href="https://github.com/BloodApps/BloodApps.github.io/issues/35">
-            <strong>BloodVM</strong>
-            <span>Creates virtual machines</span>
-            <span class="foot">Idea</span>
-          </a>
-        </li>
-        <li class="bag small" style="--fill: 0.12">
-          <a class="label" href="https://github.com/BloodApps/BloodApps.github.io/issues/36">
-            <strong>BloodMail</strong>
-            <span>Receives and writes email</span>
-            <span class="foot">Idea</span>
-          </a>
-        </li>
-        <li class="bag small low" style="--fill: 0.12">
-          <a class="label" href="https://github.com/BloodApps/BloodApps.github.io/issues/37">
-            <strong>BloodOffice</strong>
-            <span>Documents, tables and slides</span>
-            <span class="foot">Idea</span>
-          </a>
-        </li>
-        <li class="bag small" style="--fill: 0">
-          <a class="label" href="#idea">
-            <strong>Empty</strong>
-            <span>Suggest the next app</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- Every app and project, with how far it is. The list in the profile of the organization says the same.
-         rack.js runs the tube of blood between the two columns. -->
-    <section class="app plans wrap" id="apps">
-      <div class="app-text">
-        <h2>What we are building</h2>
-        <p>Open source apps for your own computer. Some are being built, others are being planned.</p>
-        <ul>
-          <li><a href="https://bloodcode.bloodapps.org/">BloodCode</a> <span class="state">In development, no release yet</span><p>Runs large AI models on your own PC. A graphics card with 8 GB is enough.</p></li>
-          <li><a href="https://github.com/BloodApps/BloodLabel">BloodLabel</a> <span class="state">In development, no release yet</span><p>A desktop app to create bands and artists and to make songs with your own Suno account. You can sign in with Google to keep a copy of your own library in your Google Drive; the app only sees the files it made there. <a href="privacy#google">What it does with Google data</a></p></li>
-          <li><a href="https://bloodtheme.bloodapps.org/">BloodTheme</a> <span class="state">In development, no release yet</span><p>Shared themes for all BloodApps programs, as a Blood package.</p></li>
-          <li><a href="https://github.com/BloodApps/BloodNative">BloodNative</a> <span class="state">Just started, packages still empty</span><p>Blood packages for sound, secret storage, the browser and files on desktop and phone.</p></li>
-          <li><a href="https://github.com/BloodApps/BloodFlow">BloodFlow</a> <span class="state">Shared project</span><p>The working instructions for Claude Code that all BloodApps projects use.</p></li>
-        </ul>
-      </div>
-      <div class="app-more">
-        <h3>Ideas for later</h3>
-        <p>None of these exists yet. Say what you think before anyone starts.</p>
-        <ul>
-          <li><a href="https://github.com/BloodApps/BloodStudio/issues/1">BloodStudio</a> <span class="state">Idea</span><p>Guides you through planning and building your own app with AI.</p></li>
-          <li><a href="https://github.com/BloodApps/BloodApps.github.io/issues/27">BloodStore</a> <span class="state">Idea</span><p>An app store for checked apps.</p></li>
-          <li><a href="https://github.com/BloodApps/BloodApps.github.io/issues/35">BloodVM</a> <span class="state">Idea</span><p>Creates virtual machines for Windows, macOS, Linux and Android.</p></li>
-          <li><a href="https://github.com/BloodApps/BloodApps.github.io/issues/36">BloodMail</a> <span class="state">Idea</span><p>Receives and writes email.</p></li>
-          <li><a href="https://github.com/BloodApps/BloodApps.github.io/issues/37">BloodOffice</a> <span class="state">Idea</span><p>Documents, tables and slides.</p></li>
-        </ul>
-        <p>More ideas, such as shared packages and help with publishing, are collected in <a href="https://github.com/BloodApps/BloodApps.github.io/issues/29">one issue</a>.</p>
-      </div>
-    </section>
-
-    <section class="app blood wrap" id="blood">
-      <div class="app-text">
-        <h2>We build in Blood</h2>
-        <p>Blood is an open source programming language. It compiles to native code and to WebAssembly, and it checks memory safety without a garbage collector. BloodApps develops its apps only in Blood.</p>
-        <p>BloodCode still has to get there. Today it runs on TypeScript and Rust, and <a href="https://github.com/BloodApps/BloodCode/issues/21">the rewrite in Blood</a> is planned.</p>
-        <p>Blood is young, too. Its makers call it early pre-alpha and expect to change a lot.</p>
-        <p class="actions"><a class="btn" href="https://blood-lang.org/">Visit blood-lang.org</a> <a class="btn ghost" href="https://github.com/anomalyco/blood">Blood on GitHub</a></p>
-      </div>
-      <figure class="example">
-        <pre tabindex="0" role="group" aria-label="Example in Blood"><code><i>fn</i> page_size() -&gt; u64 <i>needs</i> { std.sys.Fs } {
-    <i>let</i> text = std.sys.Fs.read_text(<q>"page_size.txt"</q>) ?? <q>""</q>
-    std.num.parse_u64(text.trim()) ?? 25
-}
-
-<i>test</i> <q>"read the page size from a file"</q> {
-    <i>provide</i> { std.sys.MemFs } {
-        std.sys.write_text(<q>"page_size.txt"</q>, <q>"50\n"</q>)?
-        <i>assert</i> page_size() == 50
-    }
-}</code></pre>
-        <figcaption>A function and its test, which gives it a file system in memory. From the <a href="https://github.com/anomalyco/blood#examples">examples of Blood</a>.</figcaption>
-      </figure>
-    </section>
-  </div>
-
-  <!-- Blood: who makes it. rack.js moves the line between the two. -->
-  <div class="deep">
-    <svg class="surface" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="coat" d="M0 14H100V40H0Z"/><path class="red" d="M0 24H100V40H0Z"/></svg>
-
-    <section class="wrap" id="join">
-      <h2>Give what you can</h2>
-      <p class="lead">You need no invitation and no membership to start. Pick something that suits you.</p>
-      <div class="ways">
+<div class="shell">
+  <header class="side">
+    <a class="brand" href="#top"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="80 70 864 864"><path fill="#d0112b" d="M512 70C546.9 165.2 630.6 249.9 701.6 343.4A34 34 0 0 1 698.6 388L536 550.5A34 34 0 0 1 488 550.5L325.4 388A34 34 0 0 1 322.4 343.4C393.4 249.9 477.1 165.2 512 70ZM763.2 435.3C795.9 493.3 818 556.3 818 628A306 306 0 0 1 777.8 779.6A34 34 0 0 1 724.2 786.8L561.5 624A34 34 0 0 1 561.5 576L709.5 427.9A34 34 0 0 1 763.2 435.3ZM260.8 435.3C228.1 493.3 206 556.3 206 628A306 306 0 0 0 246.2 779.6A34 34 0 0 0 299.8 786.8L462.5 624A34 34 0 0 0 462.5 576L314.5 427.9A34 34 0 0 0 260.8 435.3Z"/><path fill="#8a0c1f" d="M701.2 868.5A306 306 0 0 1 322.8 868.5A34 34 0 0 1 319.7 817.7L488 649.5A34 34 0 0 1 536 649.5L704.3 817.7A34 34 0 0 1 701.2 868.5Z"/></svg>BloodApps</a>
+    <nav aria-label="Main">
+      <a class="long" href="#top" aria-current="true">Start</a>
+      <a href="#apps">Apps</a>
+      <a class="long" href="#blood">Built in Blood</a>
+      <a href="#join">Join in</a>
+      <a class="long" href="#how">How a change gets in</a>
+      <a class="long" href="#member">Become a member</a>
+      <a class="long" href="#idea">Suggest an app</a>
+      <a href="#rules">Rules</a>
+      <a class="short" href="https://github.com/BloodApps">GitHub</a>
+    </nav>
+    <div class="end">
+      <a href="https://github.com/BloodApps">GitHub</a>
+      <span class="modes" hidden>
+      <button class="mode" type="button" data-switch-mode aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18zM12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22z"/></svg></button>
+      <button class="mode" type="button" data-bloody-pause aria-pressed="false" aria-label="Pause animations"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="bars" fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="play" fill="currentColor" d="M8 5l11 7-11 7z"/></svg></button>
+      </span>
+    </div>
+  </header>
+  <div class="page">
+    <main id="main" tabindex="-1">
+      <!-- data-bloody marks the places of Bloody, data-bloody-react what he does when someone points at a link. See bloody/bloody-web.js. -->
+      <section class="hero col" id="top">
         <div>
-          <h3>Without writing code</h3>
-          <ul>
-            <li><a href="https://github.com/BloodApps/BloodCode/issues/5">Test BloodCode on your graphics card</a> and tell us what works. You have to build it first.</li>
-            <li><a href="https://github.com/BloodApps/BloodCode/issues/6">Try the terminal command</a> on Windows or macOS.</li>
-            <li><a href="https://github.com/BloodApps/BloodCode/tree/main/docs">Correct the documentation</a>. Small fixes need no issue.</li>
-            <li><a href="https://github.com/BloodApps/BloodCode/discussions">Answer questions</a> or share your results in Discussions.</li>
-          </ul>
+          <h1><span class="l1">We build </span><span class="l2">apps in the </span><span class="l3">open</span></h1>
+          <p>BloodApps is an open source organization. BloodCode is our first app, and more are planned. Anyone can help: with code, with a test on their own computer or with an idea for the next app.</p>
+          <p class="actions"><a class="btn main" href="#join" data-bloody-react="love">Join in</a> <a class="btn" href="#apps" data-bloody-react="curious">See all apps</a></p>
         </div>
+        <div class="bloody b-hero" data-bloody="hero" data-mood="neutral" aria-hidden="true"></div>
+      </section>
+      <section class="col" id="apps">
+        <div class="head">
+          <div>
+            <h2>What we are building</h2>
+            <p class="sub">Open source apps for your own computer. No app has a release yet. <br>Ideas do not exist yet: say what you think before anyone starts.</p>
+          </div>
+          <div class="bloody b-apps" data-bloody="apps" data-mood="curious" aria-hidden="true"></div>
+        </div>
+        <div class="seg" hidden role="group" aria-label="Show">
+          <button type="button" aria-pressed="true" data-f="">All</button>
+          <button type="button" aria-pressed="false" data-f="build">Being built</button>
+          <button type="button" aria-pressed="false" data-f="idea">Ideas for later</button>
+        </div>
+        <!-- Every app and project, with how far it is. The list in the profile of the organization says the same.
+             To add one, copy a <li>. data-kind is what the filter above looks at. -->
+        <ul class="panel list">
+          <li class="row" data-kind="build">
+            <a href="https://bloodcode.bloodapps.org/" data-bloody-react="happy">BloodCode</a>
+            <div><p>Runs large AI models on your own PC. A graphics card with 8 GB is enough.</p></div>
+            <span class="pill ok">In development</span>
+          </li>
+          <li class="row" data-kind="build">
+            <a href="https://github.com/BloodApps/BloodLabel" data-bloody-react="listen">BloodLabel</a>
+            <div><p>A desktop app to create bands and artists and to make songs with your own Suno account.</p><p class="g">You can sign in with Google to keep a copy of your own library in your Google Drive; the app only sees the files it made there. <a href="privacy#google">What it does with Google data</a></p></div>
+            <span class="pill ok">In development</span>
+          </li>
+          <li class="row" data-kind="build">
+            <a href="https://bloodtheme.bloodapps.org/" data-bloody-react="wink">BloodTheme</a>
+            <div><p>Shared themes for all BloodApps programs, as a Blood package.</p></div>
+            <span class="pill ok">In development</span>
+          </li>
+          <li class="row" data-kind="build">
+            <a href="https://github.com/BloodApps/BloodNative" data-bloody-react="determined">BloodNative</a>
+            <div><p>Blood packages for sound, secret storage, the browser and files on desktop and phone. The packages are still empty.</p></div>
+            <span class="pill warn">Just started</span>
+          </li>
+          <li class="row" data-kind="build">
+            <a href="https://github.com/BloodApps/BloodFlow" data-bloody-react="neutral">BloodFlow</a>
+            <div><p>The working instructions for Claude Code that all BloodApps projects use.</p></div>
+            <span class="pill">Shared project</span>
+          </li>
+          <li class="row" data-kind="idea">
+            <a href="https://github.com/BloodApps/BloodStudio/issues/1" data-bloody-react="think">BloodStudio</a>
+            <div><p>Guides you through planning and building your own app with AI.</p></div>
+            <span class="pill idea">Idea</span>
+          </li>
+          <li class="row" data-kind="idea">
+            <a href="https://github.com/BloodApps/BloodApps.github.io/issues/27" data-bloody-react="curious">BloodStore</a>
+            <div><p>An app store for checked apps.</p></div>
+            <span class="pill idea">Idea</span>
+          </li>
+          <li class="row" data-kind="idea">
+            <a href="https://github.com/BloodApps/BloodApps.github.io/issues/35" data-bloody-react="surprised">BloodVM</a>
+            <div><p>Creates virtual machines for Windows, macOS, Linux and Android.</p></div>
+            <span class="pill idea">Idea</span>
+          </li>
+          <li class="row" data-kind="idea">
+            <a href="https://github.com/BloodApps/BloodApps.github.io/issues/36" data-bloody-react="peek">BloodMail</a>
+            <div><p>Receives and writes email.</p></div>
+            <span class="pill idea">Idea</span>
+          </li>
+          <li class="row" data-kind="idea">
+            <a href="https://github.com/BloodApps/BloodApps.github.io/issues/37" data-bloody-react="tired">BloodOffice</a>
+            <div><p>Documents, tables and slides.</p></div>
+            <span class="pill idea">Idea</span>
+          </li>
+        </ul>
+        <p class="after sub">More ideas, such as shared packages and help with publishing, are collected in <a href="https://github.com/BloodApps/BloodApps.github.io/issues/29">one issue</a>.</p>
+      </section>
+      <section class="col blood" id="blood">
         <div>
-          <h3>With code</h3>
-          <ul>
-            <li><a href="https://github.com/BloodApps/BloodCode/labels/status%3A%20ready">Ready issues</a> are agreed on, and anyone may take one.</li>
-            <li><a href="https://github.com/BloodApps/BloodCode/labels/good%20first%20issue">Good first issues</a> are small and well described.</li>
-            <li>For now that means TypeScript for the app and Rust for the engine. All apps are to be <a href="#blood">written in Blood</a>, and the <a href="https://github.com/anomalyco/blood/blob/dev/docs/guide/README.md">guide to Blood</a> explains the language.</li>
-          </ul>
+          <h2>We build in Blood</h2>
+          <p>Blood is an open source programming language. It compiles to native code and to WebAssembly, and it checks memory safety without a garbage collector. BloodApps develops its apps only in Blood.</p>
+          <p>BloodCode still has to get there. Today it runs on TypeScript and Rust, and <a href="https://github.com/BloodApps/BloodCode/issues/21">the rewrite in Blood</a> is planned.</p>
+          <p>Blood is young, too. Its makers call it early pre-alpha and expect to change a lot.</p>
+          <p class="actions"><a class="btn main" href="https://blood-lang.org/" data-bloody-react="love">Visit blood-lang.org</a> <a class="btn" href="https://github.com/anomalyco/blood">Blood on GitHub</a></p>
         </div>
-      </div>
-
-      <h3 class="how">How your change gets in</h3>
-      <div class="line">
-        <ol class="steps">
-          <li class="bag step" style="--fill: .3"><div class="label"><i aria-hidden="true">1</i><b>Pick an issue</b> or open one. Wait with larger changes until it is marked as ready.</div></li>
-          <li class="bag step" style="--fill: .52"><div class="label"><i aria-hidden="true">2</i><b>Say that you are on it</b> in a comment, so nobody does the work twice.</div></li>
-          <li class="bag step" style="--fill: .74"><div class="label"><i aria-hidden="true">3</i><b>Open a pull request</b> from your fork. A draft is fine if you are stuck.</div></li>
-          <li class="bag step" style="--fill: .9"><div class="label"><i aria-hidden="true">4</i><b>The maintainer merges it</b> when the tests pass and all comments are resolved.</div></li>
+        <figure class="example">
+          <pre><code><span style="--i:0"><i>fn</i> page_size() -&gt; u64 <i>needs</i> { std.sys.Fs } {
+</span><span style="--i:1"><i>let</i> text = std.sys.Fs.read_text(<q>"page_size.txt"</q>) ?? <q>""</q>
+</span><span style="--i:1">std.num.parse_u64(text.trim()) ?? 25
+</span><span style="--i:0">}
+</span><span style="--i:0">
+</span><span style="--i:0"><i>test</i> <q>"read the page size from a file"</q> {
+</span><span style="--i:1"><i>provide</i> { std.sys.MemFs } {
+</span><span style="--i:2">std.sys.write_text(<q>"page_size.txt"</q>, <q>"50\n"</q>)?
+</span><span style="--i:2"><i>assert</i> page_size() == 50
+</span><span style="--i:1">}
+</span><span style="--i:0">}
+</span></code></pre>
+          <figcaption>A function and its test, which gives it a file system in memory. From the <a href="https://github.com/anomalyco/blood#examples">examples of Blood</a>.</figcaption>
+        </figure>
+      </section>
+      <section class="col" id="join">
+        <div class="head">
+          <div>
+            <h2>Give what you can</h2>
+            <p class="sub">You need no invitation and no membership to start. Pick something that suits you.</p>
+          </div>
+          <div class="bloody b-join" data-bloody="join" data-mood="love" aria-hidden="true"></div>
+        </div>
+        <div class="two">
+          <div class="panel pad">
+            <h3>Without writing code</h3>
+            <ul>
+              <li><a href="https://github.com/BloodApps/BloodCode/issues/5" data-bloody-react="surprised">Test BloodCode on your graphics card</a> and tell us what works. You have to build it first.</li>
+              <li><a href="https://github.com/BloodApps/BloodCode/issues/6" data-bloody-react="curious">Try the terminal command</a> on Windows or macOS.</li>
+              <li><a href="https://github.com/BloodApps/BloodCode/tree/main/docs" data-bloody-react="think">Correct the documentation</a>. Small fixes need no issue.</li>
+              <li><a href="https://github.com/BloodApps/BloodCode/discussions" data-bloody-react="listen">Answer questions</a> or share your results in Discussions.</li>
+            </ul>
+          </div>
+          <div class="panel pad">
+            <h3>With code</h3>
+            <ul>
+              <li><a href="https://github.com/BloodApps/BloodCode/labels/status%3A%20ready" data-bloody-react="determined">Ready issues</a> are agreed on, and anyone may take one.</li>
+              <li><a href="https://github.com/BloodApps/BloodCode/labels/good%20first%20issue" data-bloody-react="happy">Good first issues</a> are small and well described.</li>
+              <li>For now that means TypeScript for the app and Rust for the engine. All apps are to be <a href="#blood">written in Blood</a>, and the <a href="https://github.com/anomalyco/blood/blob/dev/docs/guide/README.md">guide to Blood</a> explains the language.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="col" id="how">
+        <div class="head">
+          <div>
+            <h2>How your change gets in</h2>
+            <p class="sub"><a href="https://github.com/BloodApps/BloodCode/blob/main/CONTRIBUTING.md">Read the full guide for contributors</a></p>
+          </div>
+          <div class="bloody b-how" data-bloody="how" data-mood="determined" aria-hidden="true"></div>
+        </div>
+        <ol class="panel steps">
+          <li><b>Pick an issue</b> or open one. Wait with larger changes until it is marked as ready.</li>
+          <li><b>Say that you are on it</b> in a comment, so nobody does the work twice.</li>
+          <li><b>Open a pull request</b> from your fork. A draft is fine if you are stuck.</li>
+          <li><b>The maintainer merges it</b> when the tests pass and all comments are resolved.</li>
         </ol>
+      </section>
+      <section class="col two">
+        <div class="panel door" id="member">
+          <h2>Become a member</h2>
+          <p>Members belong to BloodApps on GitHub. You can show the membership on your profile, and issues can be assigned to you. Merging stays with the maintainer.</p>
+          <p>Tell us in a short form what you would like to work on. The maintainer reads it and sends you an invitation on GitHub. The form is public, and you need a GitHub account.</p>
+          <p class="actions"><a class="btn main" href="https://github.com/BloodApps/BloodApps.github.io/issues/new?template=join.yml" data-bloody-react="love">Ask to join</a></p>
+        </div>
+        <div class="panel door" id="idea">
+          <h2>Suggest the next app</h2>
+          <p>Describe the problem your app solves, who has that problem, and whether you would help to build it.</p>
+          <p>You can also bring an app that you have already started. It has to be open source, and written in Blood or on its way there.</p>
+          <p class="actions"><a class="btn main" href="https://github.com/BloodApps/BloodApps.github.io/issues/new?template=app-idea.yml" data-bloody-react="surprised">Suggest an app</a></p>
+        </div>
+      </section>
+      <section class="col" id="rules">
+        <h2>What we agree on</h2>
+        <div class="panel">
+          <dl class="rules">
+            <div><dt>Everything is open source</dt><dd>Code, issues and reviews are public on GitHub. What you contribute to BloodCode is released under the MIT license.</dd></div>
+            <div><dt>Every app has a clear name and purpose</dt><dd>The name starts with Blood, as in BloodCode. One sentence says what the app does and for whom.</dd></div>
+            <div><dt>Private data stays out</dt><dd>No keys, names, addresses or locations in a repository. Install our check, and it looks through every push before it leaves your computer.</dd></div>
+            <div><dt>Commits have one format</dt><dd>We follow <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a>, so that everyone can see what has changed.</dd></div>
+            <div><dt>We are kind to each other</dt><dd>Also to beginners. The <a href="https://github.com/BloodApps/BloodCode/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a> applies everywhere.</dd></div>
+            <div><dt>You may use AI tools</dt><dd>You are still the author. Read and test every line, and say what you used AI for.</dd></div>
+            <div><dt>Security problems stay private</dt><dd>Until they are fixed. Please use the <a href="https://github.com/BloodApps/BloodCode/security/advisories/new">private report</a> and not a public issue.</dd></div>
+            <div><dt>The same rules for every app</dt><dd>Read the <a href="https://github.com/BloodApps/BloodApps.github.io/blob/main/GUIDELINES.md">full guidelines</a>. They also explain how to install the check.</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+    <footer class="col">
+      <div class="foot-text">
+        <p>BloodApps is a small open source organization, run in spare time. An answer can take a while.</p>
+        <p class="links"><a href="https://github.com/BloodApps">BloodApps on GitHub</a> <a href="https://bloodcode.bloodapps.org/">BloodCode</a> <a href="https://github.com/BloodApps/BloodCode/discussions">Discussions</a> <a href="privacy">Privacy</a> <a href="terms">Terms</a> <a href="https://github.com/BloodApps/BloodApps.github.io">Source of this page</a></p>
       </div>
-      <p><a href="https://github.com/BloodApps/BloodCode/blob/main/CONTRIBUTING.md">Read the full guide for contributors</a></p>
-    </section>
-
-    <section class="wrap doors">
-      <div id="member">
-        <h2>Become a member</h2>
-        <p>Members belong to BloodApps on GitHub. You can show the membership on your profile, and issues can be assigned to you. Merging stays with the maintainer.</p>
-        <p>Tell us in a short form what you would like to work on. The maintainer reads it and sends you an invitation on GitHub. The form is public, and you need a GitHub account.</p>
-        <p class="actions"><a class="btn" href="https://github.com/BloodApps/BloodApps.github.io/issues/new?template=join.yml">Ask to join</a></p>
-      </div>
-      <div id="idea">
-        <h2>Suggest the next app</h2>
-        <p>There are empty bags left. Describe the problem your app solves, who has that problem, and whether you would help to build it.</p>
-        <p>You can also bring an app that you have already started. It has to be open source, and written in Blood or on its way there.</p>
-        <p class="actions"><a class="btn" href="https://github.com/BloodApps/BloodApps.github.io/issues/new?template=app-idea.yml">Suggest an app</a></p>
-      </div>
-    </section>
-
-    <section class="wrap" id="rules">
-      <h2>What we agree on</h2>
-      <dl class="rules">
-        <div><dt>Everything is open source</dt><dd>Code, issues and reviews are public on GitHub. What you contribute to BloodCode is released under the MIT license.</dd></div>
-        <div><dt>Every app has a clear name and purpose</dt><dd>The name starts with Blood, as in BloodCode. One sentence says what the app does and for whom.</dd></div>
-        <div><dt>Private data stays out</dt><dd>No keys, names, addresses or locations in a repository. Install our check, and it looks through every push before it leaves your computer.</dd></div>
-        <div><dt>Commits have one format</dt><dd>We follow <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a>, so that everyone can see what has changed.</dd></div>
-        <div><dt>We are kind to each other</dt><dd>Also to beginners. The <a href="https://github.com/BloodApps/BloodCode/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a> applies everywhere.</dd></div>
-        <div><dt>You may use AI tools</dt><dd>You are still the author. Read and test every line, and say what you used AI for.</dd></div>
-        <div><dt>Security problems stay private</dt><dd>Until they are fixed. Please use the <a href="https://github.com/BloodApps/BloodCode/security/advisories/new">private report</a> and not a public issue.</dd></div>
-        <div><dt>The same rules for every app</dt><dd>Read the <a href="https://github.com/BloodApps/BloodApps.github.io/blob/main/GUIDELINES.md">full guidelines</a>. They also explain how to install the check.</dd></div>
-      </dl>
-    </section>
+      <div class="bloody b-footer" data-bloody="footer" data-mood="asleep" aria-hidden="true"></div>
+    </footer>
   </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <p>BloodApps is a small open source organization, run in spare time. An answer can take a while.</p>
-    <p class="links"><a href="https://github.com/BloodApps">BloodApps on GitHub</a> <a href="https://bloodcode.bloodapps.org/">BloodCode</a> <a href="https://github.com/BloodApps/BloodCode/discussions">Discussions</a> <a href="privacy">Privacy</a> <a href="terms">Terms</a> <a href="https://github.com/BloodApps/BloodApps.github.io">Source of this page</a></p>
-  </div>
-</footer>
-<script type="module" src="rack.js"></script>
+</div>
+<script type="module" src="site.js"></script>
 <script type="module" src="blood.js"></script>
-<script type="module" src="buttons.js"></script>
+<script defer src="bloody/bloody.js"></script>
+<script defer src="bloody/liquid.js"></script>
+<script defer src="bloody/bloody-web.js"></script>
 </body>
 </html>
