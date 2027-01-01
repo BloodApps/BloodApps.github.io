@@ -72,6 +72,13 @@ h1 span { display: block; white-space: nowrap; }
 .side nav .short { display: none; }
 .side .end { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-left: var(--space-m); }
 .side .end a { font-weight: 550; padding-block: 0.6rem; }
+/* The list of apps that menu.js adds below the links of this page. */
+.side .bm-nav { margin-top: var(--space-m); padding-top: var(--space-m); border-top: 1px solid var(--line); }
+/* The menu was folded on some page: the column is narrow before menu.js is there, so nothing moves afterwards. */
+@media (min-width: 60.0625rem) {
+  .blood-menu-folded .shell { grid-template-columns: 4.5rem minmax(0, 1fr); }
+  .blood-menu-folded .side { overflow-x: clip; padding-inline: 0.5rem; }
+}
 .page { min-width: 0; }
 .col { width: min(100% - 5rem, 64rem); margin-inline: auto; }
 section { padding-top: 5.5rem; }

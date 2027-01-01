@@ -23,6 +23,10 @@ Every app and project stands in the list `#apps` of `site/index.html`. Copy a `<
 
 Keep the list the same as the one in the [profile of the organization](https://github.com/BloodApps/.github/blob/main/profile/README.md).
 
+### The menu on the left
+
+The menu with all apps is the same on every website of BloodApps and is not part of this repository: the page loads [`menu.js` of BloodTheme](https://github.com/BloodApps/BloodTheme/blob/main/web/menu.js) when it is shown. A new app shows up in it through `web/sites.js` there; the list `#apps` above is still written here.
+
 ### Websites of the apps without a repository
 
 BloodStore, BloodVM, BloodMail and BloodOffice are ideas, so their websites live here, one folder each in `apps/`: the texts in `app.json` and the Cloudflare settings in `wrangler.jsonc`. They use the shared [template of BloodTheme](https://github.com/BloodApps/BloodTheme/tree/main/web) at the commit that `apps/build.sh` names.
