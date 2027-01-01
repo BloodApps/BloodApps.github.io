@@ -1,9 +1,9 @@
-"""Draws the logo: a drop made of four app tiles. Writes the SVG files. Run it in this folder.
+"""Draws the logo: a drop made of four app tiles, in three reds on a dark ground. Writes the SVG files. Run it in this folder.
 The favicon has wider gaps, so that the tiles stay apart at 16 px."""
 import math
 from pathlib import Path
 
-PLASMA, BLOOD, DEEP = "#f2cd78", "#d0112b", "#8a0c1f"
+NIGHT, BLOOD, ROSE, DEEP = "#1c1517", "#e8213f", "#ff7486", "#a50f2b"
 X, TOP, ROUND, R, CROSS = 512, 70, 628, 306, 600  # middle, tip, centre and radius of the round part, centre of the gaps
 CURVE = [(X, TOP), (X + 66, 250), (X + R, 392), (X + R, ROUND)]
 
@@ -56,12 +56,12 @@ def tiles(gap, r):
     _, d1, d2, d3 = split(CURVE, u2)[1]
     side = lambda f: f"M{p(a2, f)}C{p(d1, f)} {p(d2, f)} {p(d3, f)}A{R} {R} 0 0 {0 if f else 1} {p(a3, f)}{arc(b3, f)}L{p((X + near, CROSS + far), f)}{arc((X + near, CROSS - far), f)}L{p(b2, f)}{arc(a2, f)}Z"
     bottom = f"M{p(a4)}A{R} {R} 0 0 1 {p(a4, True)}{arc(b4, True).replace(' 0 0 0 ', ' 0 0 1 ')}L{p((X - far, CROSS + near))}{arc((X + far, CROSS + near))}L{p(b4)}{arc(a4)}Z"
-    return f'<path fill="{BLOOD}" d="{top}{side(False)}{side(True)}"/><path fill="{DEEP}" d="{bottom}"/>'
+    return f'<path fill="{BLOOD}" d="{top}"/><path fill="{ROSE}" d="{side(False)}{side(True)}"/><path fill="{DEEP}" d="{bottom}"/>'
 
 def write(name, box, content):
     Path(name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}">{content}</svg>\n')
 
 normal = tiles(36, 34)
-write("logo.svg", "0 0 1024 1024", f'<path fill="{PLASMA}" d="M0 0H1024V1024H0Z"/>{normal}')
+write("logo.svg", "0 0 1024 1024", f'<path fill="{NIGHT}" d="M0 0H1024V1024H0Z"/>{normal}')
 write("mark.svg", "80 70 864 864", normal)
-write("../site/favicon.svg", "30 20 964 964", f'<rect x="30" y="20" width="964" height="964" rx="210" fill="{PLASMA}"/>{tiles(64, 26)}')
+write("../site/favicon.svg", "0 0 1024 1024", f'<rect width="1024" height="1024" rx="210" fill="{NIGHT}"/>{tiles(64, 26)}')

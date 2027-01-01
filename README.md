@@ -25,7 +25,7 @@ Keep the list the same as the one in the [profile of the organization](https://g
 
 ### Colours and fonts
 
-The page uses the theme Arterial of [BloodTheme](https://github.com/BloodApps/BloodTheme), light and dark. `site/theme.css` is a copy, so change a colour in BloodTheme first. The fonts are the page's own: Anybody for titles, Archivo for text. Names of apps in the list are in Archivo, because the capitals inside a name hardly show in Anybody. Everything is flat.
+The page uses the theme Vein of [BloodTheme](https://github.com/BloodApps/BloodTheme), light and dark. `site/theme.css` is a copy, so change a colour in BloodTheme first. The fonts are the page's own: Anybody for titles, Archivo for text. Names of apps in the list are in Archivo, because the capitals inside a name hardly show in Anybody. Everything is flat.
 
 ### Files
 
@@ -36,8 +36,8 @@ The page uses the theme Arterial of [BloodTheme](https://github.com/BloodApps/Bl
 | `site/style.css` | The look of all pages |
 | `site/site.js` | The switch for light and dark, the pause button, the filter of the list and the mark in the side bar. The page is complete without it, and it stores nothing |
 | `site/bloody/` | Bloody, our mascot. `bloody.js` has the eyes and moods, `liquid.js` the body, and `bloody-web.js` moves him between the places marked with `data-bloody` |
-| `site/blood.js` | The blood between this page and the one of BloodCode: Bloody fills the window, and on the next page it gathers in him again. The same file is in the other repository, so change both |
-| `logo/draw.py` | Draws the logo, a drop made of four app tiles, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
+| `site/blood.js` | The blood between this page and those of BloodCode and BloodTheme: Bloody fills the window, and on the next page it gathers in him again. The same file is in the other repositories, so change all three |
+| `logo/draw.py` | Draws the logo, a drop made of four app tiles in three reds on a dark ground, and writes `logo/` and `site/favicon.svg`.`logo.png`, `site/img/touch-icon.png` and the header of the page are copies of it |
 | `worker/index.js` | Takes the forms "Ask to join" and "Suggest an app": mails both, and makes an issue of an idea |
 | `site/contact.js` | Sends the forms without leaving the page |
 | `site/_headers` | Keeps Cloudflare from adding its analytics script to the page |
