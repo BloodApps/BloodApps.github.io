@@ -79,6 +79,8 @@ h1 span { display: block; white-space: nowrap; }
   .blood-menu-folded .shell { grid-template-columns: 4.5rem minmax(0, 1fr); }
   .blood-menu-folded .side { overflow-x: clip; padding-inline: 0.5rem; }
 }
+/* On a small window the links of this page come before the list of apps, as they do in the column. */
+@media (max-width: 60rem) { header.side .bm-nav { order: 4; } }
 .page { min-width: 0; }
 .col { width: min(100% - 5rem, 64rem); margin-inline: auto; }
 section { padding-top: 5.5rem; }

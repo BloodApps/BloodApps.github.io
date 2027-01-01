@@ -58,7 +58,7 @@ The page uses the theme Vein of [BloodTheme](https://github.com/BloodApps/BloodT
 | `.githooks/`, `.github/workflows/private-data.yml` | The check for private data and for commit messages. This is the original, every app has a copy, so change them all |
 | `site/img/og.jpg` | The picture that other sites show next to a link to this page |
 
-The page loads nothing from other hosts and does not track anyone. Please keep it that way.
+Apart from the menu, which comes from `bloodtheme.bloodapps.org`, the page loads nothing from other hosts. It does not track anyone. Please keep it that way.
 
 ## Project, issues and labels
 
