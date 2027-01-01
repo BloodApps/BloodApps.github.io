@@ -25,7 +25,7 @@ Keep the list the same as the one in the [profile of the organization](https://g
 
 ### Colours and fonts
 
-The page uses the theme Arterial of [BloodTheme](https://github.com/BloodApps/BloodTheme), light and dark. `site/theme.css` is a copy, so change a colour in BloodTheme first. The fonts are the page's own: Anybody for titles, Archivo for text. Names of apps in the list are in Archivo, because the capitals inside a name hardly show in Anybody. Everything is flat.
+The page uses the theme Vein of [BloodTheme](https://github.com/BloodApps/BloodTheme), light and dark. `site/theme.css` is a copy, so change a colour in BloodTheme first. The fonts are the page's own: Anybody for titles, Archivo for text. Names of apps in the list are in Archivo, because the capitals inside a name hardly show in Anybody. Everything is flat.
 
 ### Files
 
